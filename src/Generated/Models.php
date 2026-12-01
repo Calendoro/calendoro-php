@@ -8818,11 +8818,12 @@ final class ImportsRunDto extends Model
 
 final class ImportsRunDtoCounts extends Model
 {
-    public const FIELDS = ['eventTypes' => ['eventTypes', null], 'schedules' => ['schedules', null], 'bookings' => ['bookings', null], 'contacts' => ['contacts', null], 'routingForms' => ['routingForms', null], 'webhooks' => ['webhooks', null], 'linkAliases' => ['linkAliases', null], 'duplicates' => ['duplicates', null], 'skipped' => ['skipped', null], 'failed' => ['failed', null]];
+    public const FIELDS = ['eventTypes' => ['eventTypes', null], 'schedules' => ['schedules', null], 'bookings' => ['bookings', null], 'contacts' => ['contacts', null], 'users' => ['users', null], 'routingForms' => ['routingForms', null], 'webhooks' => ['webhooks', null], 'linkAliases' => ['linkAliases', null], 'duplicates' => ['duplicates', null], 'skipped' => ['skipped', null], 'failed' => ['failed', null]];
     public ?int $eventTypes = null;
     public ?int $schedules = null;
     public ?int $bookings = null;
     public ?int $contacts = null;
+    public ?int $users = null;
     public ?int $routingForms = null;
     public ?int $webhooks = null;
     public ?int $linkAliases = null;
@@ -8899,11 +8900,16 @@ final class ImportsV2RequestCredentials extends Model
 
 final class ImportsV2RequestOptions extends Model
 {
-    public const FIELDS = ['dryRun' => ['dryRun', null], 'notify' => ['notify', null], 'fireWebhooks' => ['fireWebhooks', null], 'createLinkAliases' => ['createLinkAliases', null]];
+    public const FIELDS = ['dryRun' => ['dryRun', null], 'notify' => ['notify', null], 'fireWebhooks' => ['fireWebhooks', null], 'createLinkAliases' => ['createLinkAliases', null], 'businessIds' => ['businessIds', ['list', null]], 'userMatch' => ['userMatch', null]];
     public ?bool $dryRun = null;
     public ?bool $notify = null;
     public ?bool $fireWebhooks = null;
     public ?bool $createLinkAliases = null;
+    /**
+     * (at) var list<string>|null
+     */
+    public ?array $businessIds = null;
+    public ?string $userMatch = null;
 }
 
 final class ImportsV2StartDto extends Model
