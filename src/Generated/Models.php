@@ -1541,19 +1541,14 @@ final class AppsHookDto extends Model
 
 final class AppsHookEnvelopeDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\AppsHookEnvelopeDtoData']];
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', ['map', null]]];
     public ?string $id = null;
     public ?string $type = null;
     public ?string $createdAt = null;
-    public ?\Calendoro\Models\AppsHookEnvelopeDtoData $data = null;
-}
-
-final class AppsHookEnvelopeDtoData extends Model
-{
-    public const FIELDS = ['booking' => ['booking', 'Calendoro\\Models\\BookingDto'], 'previousStartAt' => ['previousStartAt', null], 'cancelledBy' => ['cancelledBy', null]];
-    public ?\Calendoro\Models\BookingDto $booking = null;
-    public ?string $previousStartAt = null;
-    public ?string $cancelledBy = null;
+    /**
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $data = null;
 }
 
 final class AppsHookSamplesResponse extends Model
@@ -1684,6 +1679,19 @@ final class AppsPutWeatherRequest extends Model
     public ?string $units = null;
 }
 
+final class AppsSearchContactsResponse extends Model
+{
+    public const FIELDS = ['data' => ['data', ['list', 'Calendoro\\Models\\ContactsContactDto']], 'nextCursor' => ['nextCursor', null]];
+    /**
+     * (at) var list<\Calendoro\Models\ContactsContactDto>|null
+     */
+    public ?array $data = null;
+    /**
+     * Pass as `cursor` to get the next page; null on the last page.
+     */
+    public ?string $nextCursor = null;
+}
+
 final class AppsSlackChannelOptionDto extends Model
 {
     public const FIELDS = ['id' => ['id', null], 'name' => ['name', null], 'isPrivate' => ['isPrivate', null]];
@@ -1745,12 +1753,13 @@ final class AppsSubscribeHookRequest extends Model
 
 final class AppsSubscribedHookDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'targetUrl' => ['targetUrl', null], 'event' => ['event', null], 'createdAt' => ['createdAt', null], 'secret' => ['secret', null]];
+    public const FIELDS = ['id' => ['id', null], 'targetUrl' => ['targetUrl', null], 'event' => ['event', null], 'createdAt' => ['createdAt', null], 'secret' => ['secret', null], 'expiresAt' => ['expiresAt', null]];
     public ?string $id = null;
     public ?string $targetUrl = null;
     public ?string $event = null;
     public ?string $createdAt = null;
     public ?string $secret = null;
+    public mixed $expiresAt = null;
 }
 
 final class AppsTrackingDto extends Model
@@ -2013,7 +2022,7 @@ final class BillingPlansResponse extends Model
 
 final class BookingDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'status' => ['status', null], 'eventTypeId' => ['eventTypeId', null], 'hostId' => ['hostId', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\BookingDtoInvitee'], 'answers' => ['answers', ['map', null]], 'answerFiles' => ['answerFiles', ['map', null]], 'location' => ['location', null], 'cancelledAt' => ['cancelledAt', null], 'cancelReason' => ['cancelReason', null], 'createdAt' => ['createdAt', null], 'manageUrl' => ['manageUrl', null], 'seriesId' => ['seriesId', null], 'completedAt' => ['completedAt', null], 'noShowAt' => ['noShowAt', null], 'checkoutUrl' => ['checkoutUrl', null], 'guests' => ['guests', ['list', null]], 'rescheduleRequest' => ['rescheduleRequest', 'Calendoro\\Models\\BookingDtoRescheduleRequest']];
+    public const FIELDS = ['id' => ['id', null], 'status' => ['status', null], 'eventTypeId' => ['eventTypeId', null], 'hostId' => ['hostId', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\BookingDtoInvitee'], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]], 'rsvpStatus' => ['rsvpStatus', null], 'answers' => ['answers', ['map', null]], 'answerFiles' => ['answerFiles', ['map', null]], 'location' => ['location', null], 'cancelledAt' => ['cancelledAt', null], 'cancelReason' => ['cancelReason', null], 'createdAt' => ['createdAt', null], 'manageUrl' => ['manageUrl', null], 'seriesId' => ['seriesId', null], 'completedAt' => ['completedAt', null], 'noShowAt' => ['noShowAt', null], 'checkoutUrl' => ['checkoutUrl', null], 'guests' => ['guests', ['list', null]], 'rescheduleRequest' => ['rescheduleRequest', 'Calendoro\\Models\\BookingDtoRescheduleRequest']];
     /**
      * Booking id, prefixed `bkg_`.
      */
@@ -2046,6 +2055,19 @@ final class BookingDto extends Model
      * The person who booked.
      */
     public ?\Calendoro\Models\BookingDtoInvitee $invitee = null;
+    /**
+     * Your own id for this booking, unique per event type.
+     */
+    public ?string $externalId = null;
+    /**
+     * Your own flat key/value data.
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
+    /**
+     * Only `going` takes a seat.
+     */
+    public ?string $rsvpStatus = null;
     /**
      * Booking question answers by question id. A file question's answer is its upload id.
      * (at) var array<string, string>|null
@@ -2089,9 +2111,13 @@ final class BookingDto extends Model
  */
 final class BookingDtoInvitee extends Model
 {
-    public const FIELDS = ['name' => ['name', null], 'email' => ['email', null]];
+    public const FIELDS = ['name' => ['name', null], 'email' => ['email', null], 'externalId' => ['externalId', null]];
     public ?string $name = null;
+    /**
+     * Empty for an RSVP booked with `invitee.externalId` only.
+     */
     public ?string $email = null;
+    public ?string $externalId = null;
 }
 
 final class BookingDtoRescheduleRequest extends Model
@@ -2403,6 +2429,54 @@ final class CalendarConnectionDtoCalendarsItem extends Model
     public ?string $name = null;
     public ?bool $primary = null;
     public ?string $timeZone = null;
+}
+
+final class CalendarFeedCreateRequest extends Model
+{
+    public const FIELDS = ['scope' => ['scope', null], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'includeExternal' => ['includeExternal', null], 'pastDays' => ['pastDays', null], 'futureDays' => ['futureDays', null]];
+    public ?string $scope = null;
+    /**
+     * Required, non-empty, for scope event_type
+     * (at) var list<string>|null
+     */
+    public ?array $eventTypeIds = null;
+    /**
+     * Add the owner's connected calendars' busy blocks, titled Busy
+     */
+    public ?bool $includeExternal = null;
+    public ?int $pastDays = null;
+    public ?int $futureDays = null;
+}
+
+final class CalendarFeedDto extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'url' => ['url', null], 'scope' => ['scope', null], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'includeExternal' => ['includeExternal', null], 'pastDays' => ['pastDays', null], 'futureDays' => ['futureDays', null], 'createdAt' => ['createdAt', null], 'rotatedAt' => ['rotatedAt', null], 'lastFetchedAt' => ['lastFetchedAt', null]];
+    public ?string $id = null;
+    public ?string $url = null;
+    public ?string $scope = null;
+    /**
+     * (at) var list<string>|null
+     */
+    public ?array $eventTypeIds = null;
+    public ?bool $includeExternal = null;
+    public ?int $pastDays = null;
+    public ?int $futureDays = null;
+    public ?string $createdAt = null;
+    public ?string $rotatedAt = null;
+    public ?string $lastFetchedAt = null;
+}
+
+final class CalendarFeedsListResponse extends Model
+{
+    public const FIELDS = ['data' => ['data', ['list', 'Calendoro\\Models\\CalendarFeedDto']], 'nextCursor' => ['nextCursor', null]];
+    /**
+     * (at) var list<\Calendoro\Models\CalendarFeedDto>|null
+     */
+    public ?array $data = null;
+    /**
+     * Pass as `cursor` to get the next page; null on the last page.
+     */
+    public ?string $nextCursor = null;
 }
 
 final class CalsyncAddSmartMeetingRequest extends Model
@@ -3754,6 +3828,12 @@ final class ChannelsVisitorSignalsDto extends Model
     public ?string $emailCompany = null;
 }
 
+final class ClaimParams extends Model
+{
+    public const FIELDS = ['token' => ['token', null]];
+    public ?string $token = null;
+}
+
 final class CommerceAddClassSessionsRequest extends Model
 {
     public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'frequency' => ['frequency', null], 'count' => ['count', null]];
@@ -3823,15 +3903,12 @@ final class CommerceClaimOfferRequest extends Model
 
 final class CommerceClassBookRequest extends Model
 {
-    public const FIELDS = ['timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'kind' => ['kind', null], 'sessionId' => ['sessionId', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceServiceBookRequestExtras']];
+    public const FIELDS = ['timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'kind' => ['kind', null], 'sessionId' => ['sessionId', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceServiceBookRequestExtras']];
     /**
      * Invitee's IANA zone, used in their emails.
      */
     public ?string $timeZone = null;
-    /**
-     * Who the meeting is booked for.
-     */
-    public ?\Calendoro\Models\CreateBookingRequestInvitee $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * Answers to the event type's questions, by question id.
      * (at) var array<string, string>|null
@@ -4078,15 +4155,12 @@ final class CommerceEstimateDtoLinesItem extends Model
 
 final class CommerceEventBookRequest extends Model
 {
-    public const FIELDS = ['timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'kind' => ['kind', null], 'startAt' => ['startAt', null], 'username' => ['username', null], 'slug' => ['slug', null], 'routingToken' => ['routingToken', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceServiceBookRequestExtras']];
+    public const FIELDS = ['timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'kind' => ['kind', null], 'startAt' => ['startAt', null], 'username' => ['username', null], 'slug' => ['slug', null], 'routingToken' => ['routingToken', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceServiceBookRequestExtras']];
     /**
      * Invitee's IANA zone, used in their emails.
      */
     public ?string $timeZone = null;
-    /**
-     * Who the meeting is booked for.
-     */
-    public ?\Calendoro\Models\CreateBookingRequestInvitee $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * Answers to the event type's questions, by question id.
      * (at) var array<string, string>|null
@@ -4448,7 +4522,7 @@ final class CommerceListWalkInsResponse extends Model
 
 final class CommerceMultiBookRequest extends Model
 {
-    public const FIELDS = ['serviceIds' => ['serviceIds', ['list', null]], 'addOnIdsByService' => ['addOnIdsByService', ['map', ['list', null]]], 'locationId' => ['locationId', null], 'startAt' => ['startAt', null], 'startAts' => ['startAts', ['list', null]], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\Ideas2CreateRelayRequestParticipantsItem'], 'phone' => ['phone', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust']];
+    public const FIELDS = ['serviceIds' => ['serviceIds', ['list', null]], 'addOnIdsByService' => ['addOnIdsByService', ['map', ['list', null]]], 'locationId' => ['locationId', null], 'startAt' => ['startAt', null], 'startAts' => ['startAts', ['list', null]], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'phone' => ['phone', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust']];
     /**
      * (at) var list<string>|null
      */
@@ -4464,7 +4538,7 @@ final class CommerceMultiBookRequest extends Model
      */
     public ?array $startAts = null;
     public ?string $timeZone = null;
-    public ?\Calendoro\Models\Ideas2CreateRelayRequestParticipantsItem $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     public ?string $phone = null;
     public ?string $locale = null;
     public ?\Calendoro\Models\PublicCreateBookingRequestTrust $trust = null;
@@ -4823,15 +4897,12 @@ final class CommerceRespondEstimateResponse extends Model
 
 final class CommerceServiceBookRequest extends Model
 {
-    public const FIELDS = ['timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'kind' => ['kind', null], 'startAt' => ['startAt', null], 'serviceId' => ['serviceId', null], 'locationId' => ['locationId', null], 'staffId' => ['staffId', null], 'phone' => ['phone', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceServiceBookRequestExtras']];
+    public const FIELDS = ['timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'kind' => ['kind', null], 'startAt' => ['startAt', null], 'serviceId' => ['serviceId', null], 'locationId' => ['locationId', null], 'staffId' => ['staffId', null], 'phone' => ['phone', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceServiceBookRequestExtras']];
     /**
      * Invitee's IANA zone, used in their emails.
      */
     public ?string $timeZone = null;
-    /**
-     * Who the meeting is booked for.
-     */
-    public ?\Calendoro\Models\CreateBookingRequestInvitee $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * Answers to the event type's questions, by question id.
      * (at) var array<string, string>|null
@@ -5743,7 +5814,7 @@ final class CreateApiKeyResponse extends Model
 
 final class CreateBookingRequest extends Model
 {
-    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'overrideAvailability' => ['overrideAvailability', null]];
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]], 'notifications' => ['notifications', null], 'rsvpStatus' => ['rsvpStatus', null], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'overrideAvailability' => ['overrideAvailability', null]];
     /**
      * From listEventTypes.
      */
@@ -5765,6 +5836,23 @@ final class CreateBookingRequest extends Model
      * (at) var array<string, string>|null
      */
     public ?array $answers = null;
+    /**
+     * Your own id for this booking; a repeat on the same event type is a 409.
+     */
+    public ?string $externalId = null;
+    /**
+     * Your own flat key/value data, echoed in responses and webhooks.
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
+    /**
+     * `none` sends the invitee and host no email or SMS.
+     */
+    public ?string $notifications = null;
+    /**
+     * `interested` takes no seat. Default `going`.
+     */
+    public ?string $rsvpStatus = null;
     public ?int $recurrenceCount = null;
     public ?int $durationMinutes = null;
     public ?\Calendoro\Models\CreateBookingRequestLocation $location = null;
@@ -5781,9 +5869,16 @@ final class CreateBookingRequest extends Model
  */
 final class CreateBookingRequestInvitee extends Model
 {
-    public const FIELDS = ['name' => ['name', null], 'email' => ['email', null]];
+    public const FIELDS = ['name' => ['name', null], 'email' => ['email', null], 'externalId' => ['externalId', null]];
     public ?string $name = null;
+    /**
+     * Optional only when `externalId` is given.
+     */
     public ?string $email = null;
+    /**
+     * Your own id for the invitee.
+     */
+    public ?string $externalId = null;
 }
 
 final class CreateBookingRequestLocation extends Model
@@ -5795,7 +5890,7 @@ final class CreateBookingRequestLocation extends Model
 
 final class CreateEventTypeRequest extends Model
 {
-    public const FIELDS = ['slug' => ['slug', null], 'title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto2']], 'published' => ['published', null], 'kind' => ['kind', null], 'teamId' => ['teamId', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto2'], 'roundRobin' => ['roundRobin', 'Calendoro\\Models\\RoundRobinSettingsDto2'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto2']];
+    public const FIELDS = ['slug' => ['slug', null], 'title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto2']], 'published' => ['published', null], 'kind' => ['kind', null], 'teamId' => ['teamId', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto2'], 'roundRobin' => ['roundRobin', 'Calendoro\\Models\\RoundRobinSettingsDto2'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto2'], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]]];
     /**
      * Last path segment of the public booking link.
      */
@@ -5856,6 +5951,14 @@ final class CreateEventTypeRequest extends Model
     public ?\Calendoro\Models\EventTypeRecurrenceDto2 $recurrence = null;
     public ?\Calendoro\Models\RoundRobinSettingsDto2 $roundRobin = null;
     public ?\Calendoro\Models\EventTypeSettingsDto2 $settings = null;
+    /**
+     * Your own id for this event type, unique per organization.
+     */
+    public ?string $externalId = null;
+    /**
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
 }
 
 final class CreateEventTypeRequestLocation extends Model
@@ -6049,7 +6152,7 @@ final class CreateSsoConnectionResponseSp extends Model
 
 final class CreateTeamPublicBookingRequest extends Model
 {
-    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'routingToken' => ['routingToken', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceExtrasRequest']];
+    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'routingToken' => ['routingToken', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'extras' => ['extras', 'Calendoro\\Models\\CommerceExtrasRequest']];
     /**
      * An instant returned by getSlots. Anything else is likely to fail with `slot_unavailable`.
      */
@@ -6058,10 +6161,7 @@ final class CreateTeamPublicBookingRequest extends Model
      * Invitee's IANA zone, used in their emails.
      */
     public ?string $timeZone = null;
-    /**
-     * Who the meeting is booked for.
-     */
-    public ?\Calendoro\Models\CreateBookingRequestInvitee $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * Answers to the event type's questions, by question id.
      * (at) var array<string, string>|null
@@ -6087,7 +6187,7 @@ final class CreateTeamPublicBookingRequest extends Model
 
 final class CreateWebhookRequest extends Model
 {
-    public const FIELDS = ['url' => ['url', null], 'events' => ['events', ['list', null]], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'payloadTemplate' => ['payloadTemplate', null], 'customHeaders' => ['customHeaders', ['map', null]], 'version' => ['version', null], 'userIds' => ['userIds', ['list', null]], 'teamIds' => ['teamIds', ['list', null]]];
+    public const FIELDS = ['url' => ['url', null], 'events' => ['events', ['list', null]], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'payloadTemplate' => ['payloadTemplate', null], 'customHeaders' => ['customHeaders', ['map', null]], 'version' => ['version', null], 'payloadFormat' => ['payloadFormat', null], 'userIds' => ['userIds', ['list', null]], 'teamIds' => ['teamIds', ['list', null]], 'startingSoonOffsetsMinutes' => ['startingSoonOffsetsMinutes', ['list', null]]];
     /**
      * A public HTTPS URL. Private and loopback addresses are refused.
      */
@@ -6116,6 +6216,10 @@ final class CreateWebhookRequest extends Model
      */
     public ?string $version = null;
     /**
+     * Body format: `calendoro`, `calendly_v2` or `calcom_v2`.
+     */
+    public ?string $payloadFormat = null;
+    /**
      * Scope to these users; empty with empty teamIds means the whole organization.
      * (at) var list<string>|null
      */
@@ -6125,6 +6229,11 @@ final class CreateWebhookRequest extends Model
      * (at) var list<string>|null
      */
     public ?array $teamIds = null;
+    /**
+     * Up to 5 distinct offsets, 5 to 10080 minutes, for booking.starting_soon.
+     * (at) var list<int>|null
+     */
+    public ?array $startingSoonOffsetsMinutes = null;
 }
 
 final class CrmAttachGreenhouseLinkResponse extends Model
@@ -6341,6 +6450,111 @@ final class CrmUpdateConnectionRequest extends Model
     public ?array $syncTeamIds = null;
 }
 
+final class CrosslyCancelOccurrenceRequest extends Model
+{
+    public const FIELDS = ['reason' => ['reason', null], 'notify' => ['notify', null]];
+    public ?string $reason = null;
+    /**
+     * False cancels the bookings without emailing invitees and guests.
+     */
+    public ?bool $notify = null;
+}
+
+final class CrosslyCancelOccurrenceResponse extends Model
+{
+    public const FIELDS = ['occurrenceId' => ['occurrenceId', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'seatsLeft' => ['seatsLeft', null], 'cancelled' => ['cancelled', null], 'cancelledBookings' => ['cancelledBookings', null]];
+    /**
+     * `occ_<event type id>_<start as epoch milliseconds>`.
+     */
+    public ?string $occurrenceId = null;
+    public ?string $startAt = null;
+    public ?string $endAt = null;
+    /**
+     * Seats still free; an event type without seats counts one.
+     */
+    public ?int $seatsLeft = null;
+    public ?bool $cancelled = null;
+    public ?int $cancelledBookings = null;
+}
+
+final class CrosslyExternalEventDto extends Model
+{
+    public const FIELDS = ['externalId' => ['externalId', null], 'title' => ['title', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'allDay' => ['allDay', null], 'status' => ['status', null], 'url' => ['url', null], 'kind' => ['kind', null], 'blocksAvailability' => ['blocksAvailability', null]];
+    public ?string $externalId = null;
+    public ?string $title = null;
+    public ?string $startAt = null;
+    public ?string $endAt = null;
+    public ?bool $allDay = null;
+    public ?string $status = null;
+    public ?string $url = null;
+    public ?string $kind = null;
+    public ?bool $blocksAvailability = null;
+}
+
+final class CrosslyExternalEventRequest extends Model
+{
+    public const FIELDS = ['title' => ['title', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'allDay' => ['allDay', null], 'status' => ['status', null], 'url' => ['url', null], 'kind' => ['kind', null], 'blocksAvailability' => ['blocksAvailability', null]];
+    public ?string $title = null;
+    public ?string $startAt = null;
+    /**
+     * Null for an all-day event without an end (it covers 24 hours) or a point in time.
+     */
+    public ?string $endAt = null;
+    public ?bool $allDay = null;
+    public ?string $status = null;
+    public ?string $url = null;
+    /**
+     * Your own label, for filtering.
+     */
+    public ?string $kind = null;
+    /**
+     * True makes it busy time for every host of the organization.
+     */
+    public ?bool $blocksAvailability = null;
+}
+
+final class CrosslyListExternalEventsResponse extends Model
+{
+    public const FIELDS = ['data' => ['data', ['list', 'Calendoro\\Models\\CrosslyExternalEventDto']], 'nextCursor' => ['nextCursor', null]];
+    /**
+     * (at) var list<\Calendoro\Models\CrosslyExternalEventDto>|null
+     */
+    public ?array $data = null;
+    /**
+     * Pass as `cursor` to get the next page; null on the last page.
+     */
+    public ?string $nextCursor = null;
+}
+
+final class CrosslyListOccurrencesResponse extends Model
+{
+    public const FIELDS = ['data' => ['data', ['list', 'Calendoro\\Models\\CrosslyOccurrenceDto']], 'nextCursor' => ['nextCursor', null]];
+    /**
+     * (at) var list<\Calendoro\Models\CrosslyOccurrenceDto>|null
+     */
+    public ?array $data = null;
+    /**
+     * Pass as `cursor` to get the next page; null on the last page.
+     */
+    public ?string $nextCursor = null;
+}
+
+final class CrosslyOccurrenceDto extends Model
+{
+    public const FIELDS = ['occurrenceId' => ['occurrenceId', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'seatsLeft' => ['seatsLeft', null], 'cancelled' => ['cancelled', null]];
+    /**
+     * `occ_<event type id>_<start as epoch milliseconds>`.
+     */
+    public ?string $occurrenceId = null;
+    public ?string $startAt = null;
+    public ?string $endAt = null;
+    /**
+     * Seats still free; an event type without seats counts one.
+     */
+    public ?int $seatsLeft = null;
+    public ?bool $cancelled = null;
+}
+
 final class DeveloperAuthorizedAppDto extends Model
 {
     public const FIELDS = ['appId' => ['appId', null], 'name' => ['name', null], 'scopes' => ['scopes', ['list', null]], 'authorizedAt' => ['authorizedAt', null]];
@@ -6404,7 +6618,7 @@ final class DeveloperCreateListenerRequest extends Model
 
 final class DeveloperCreateOAuthAppRequest extends Model
 {
-    public const FIELDS = ['name' => ['name', null], 'type' => ['type', null], 'redirectUris' => ['redirectUris', ['list', null]], 'scopes' => ['scopes', ['list', null]]];
+    public const FIELDS = ['name' => ['name', null], 'type' => ['type', null], 'redirectUris' => ['redirectUris', ['list', null]], 'scopes' => ['scopes', ['list', null]], 'platformTenants' => ['platformTenants', null]];
     public ?string $name = null;
     public ?string $type = null;
     /**
@@ -6415,6 +6629,10 @@ final class DeveloperCreateOAuthAppRequest extends Model
      * (at) var list<string>|null
      */
     public ?array $scopes = null;
+    /**
+     * Confidential apps with the `platform:tenants` scope only.
+     */
+    public ?bool $platformTenants = null;
 }
 
 final class DeveloperCreateOAuthAppResponse extends Model
@@ -6484,7 +6702,7 @@ final class DeveloperListenerDto extends Model
 
 final class DeveloperOAuthAppDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'name' => ['name', null], 'type' => ['type', null], 'redirectUris' => ['redirectUris', ['list', null]], 'scopes' => ['scopes', ['list', null]], 'createdAt' => ['createdAt', null]];
+    public const FIELDS = ['id' => ['id', null], 'name' => ['name', null], 'type' => ['type', null], 'redirectUris' => ['redirectUris', ['list', null]], 'scopes' => ['scopes', ['list', null]], 'platformTenants' => ['platformTenants', null], 'createdAt' => ['createdAt', null]];
     public ?string $id = null;
     public ?string $name = null;
     public ?string $type = null;
@@ -6496,6 +6714,10 @@ final class DeveloperOAuthAppDto extends Model
      * (at) var list<string>|null
      */
     public ?array $scopes = null;
+    /**
+     * Confidential apps only: may create organizations for its customers (client_credentials, scope `platform:tenants`).
+     */
+    public ?bool $platformTenants = null;
     public ?string $createdAt = null;
 }
 
@@ -6539,6 +6761,12 @@ final class DeveloperTriggerEventResponse extends Model
     public ?string $type = null;
     public ?string $mode = null;
     public ?string $delivery = null;
+}
+
+final class DeveloperUpdateOAuthAppRequest extends Model
+{
+    public const FIELDS = ['platformTenants' => ['platformTenants', null]];
+    public ?bool $platformTenants = null;
 }
 
 final class DomainsBrandingDto extends Model
@@ -6969,7 +7197,7 @@ final class DomainsUpdateSiteSettingsRequest extends Model
 
 final class EventTypeDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'slug' => ['slug', null], 'title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto']], 'published' => ['published', null], 'kind' => ['kind', null], 'teamId' => ['teamId', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto'], 'roundRobin' => ['roundRobin', 'Calendoro\\Models\\RoundRobinSettingsDto'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto'], 'createdAt' => ['createdAt', null], 'updatedAt' => ['updatedAt', null]];
+    public const FIELDS = ['id' => ['id', null], 'slug' => ['slug', null], 'title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto']], 'published' => ['published', null], 'kind' => ['kind', null], 'teamId' => ['teamId', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto'], 'roundRobin' => ['roundRobin', 'Calendoro\\Models\\RoundRobinSettingsDto'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto'], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]], 'createdAt' => ['createdAt', null], 'updatedAt' => ['updatedAt', null]];
     public ?string $id = null;
     /**
      * Last path segment of the public booking link.
@@ -7043,6 +7271,15 @@ final class EventTypeDto extends Model
     public ?\Calendoro\Models\EventTypeRecurrenceDto $recurrence = null;
     public ?\Calendoro\Models\RoundRobinSettingsDto $roundRobin = null;
     public ?\Calendoro\Models\EventTypeSettingsDto $settings = null;
+    /**
+     * Your own id for this event type, unique per organization.
+     */
+    public ?string $externalId = null;
+    /**
+     * Your own flat key/value data (max 50 keys).
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
     public ?string $createdAt = null;
     public ?string $updatedAt = null;
 }
@@ -7166,16 +7403,64 @@ final class EventTypePublicSettingsDto extends Model
 
 final class EventTypeRecurrenceDto extends Model
 {
-    public const FIELDS = ['frequency' => ['frequency', null], 'maxOccurrences' => ['maxOccurrences', null]];
+    public const FIELDS = ['frequency' => ['frequency', null], 'maxOccurrences' => ['maxOccurrences', null], 'interval' => ['interval', null], 'until' => ['until', null], 'count' => ['count', null], 'byWeekday' => ['byWeekday', ['list', null]], 'startAt' => ['startAt', null]];
     public ?string $frequency = null;
+    /**
+     * Most occurrences an invitee can book in one go.
+     */
     public ?int $maxOccurrences = null;
+    /**
+     * Every n weeks (biweekly: n x 2 weeks) or months.
+     */
+    public ?int $interval = null;
+    /**
+     * No occurrence after this instant.
+     */
+    public ?string $until = null;
+    /**
+     * Most occurrences, counted from the first.
+     */
+    public ?int $count = null;
+    /**
+     * Weekly and biweekly: days of the week, MO to SU.
+     * (at) var list<string>|null
+     */
+    public ?array $byWeekday = null;
+    /**
+     * First occurrence; defaults to the event type's earliest booking.
+     */
+    public ?string $startAt = null;
 }
 
 final class EventTypeRecurrenceDto2 extends Model
 {
-    public const FIELDS = ['frequency' => ['frequency', null], 'maxOccurrences' => ['maxOccurrences', null]];
+    public const FIELDS = ['frequency' => ['frequency', null], 'maxOccurrences' => ['maxOccurrences', null], 'interval' => ['interval', null], 'until' => ['until', null], 'count' => ['count', null], 'byWeekday' => ['byWeekday', ['list', null]], 'startAt' => ['startAt', null]];
     public ?string $frequency = null;
+    /**
+     * Most occurrences an invitee can book in one go.
+     */
     public ?int $maxOccurrences = null;
+    /**
+     * Every n weeks (biweekly: n x 2 weeks) or months.
+     */
+    public ?int $interval = null;
+    /**
+     * No occurrence after this instant.
+     */
+    public ?string $until = null;
+    /**
+     * Most occurrences, counted from the first.
+     */
+    public ?int $count = null;
+    /**
+     * Weekly and biweekly: days of the week, MO to SU.
+     * (at) var list<string>|null
+     */
+    public ?array $byWeekday = null;
+    /**
+     * First occurrence; defaults to the event type's earliest booking.
+     */
+    public ?string $startAt = null;
 }
 
 final class EventTypeSettingsDto extends Model
@@ -7724,7 +8009,7 @@ final class HostopsAssistantDto extends Model
 
 final class HostopsBookOnBehalfRequest extends Model
 {
-    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'overrideAvailability' => ['overrideAvailability', null], 'principalUserId' => ['principalUserId', null]];
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]], 'notifications' => ['notifications', null], 'rsvpStatus' => ['rsvpStatus', null], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'overrideAvailability' => ['overrideAvailability', null], 'principalUserId' => ['principalUserId', null]];
     /**
      * From listEventTypes.
      */
@@ -7746,6 +8031,23 @@ final class HostopsBookOnBehalfRequest extends Model
      * (at) var array<string, string>|null
      */
     public ?array $answers = null;
+    /**
+     * Your own id for this booking; a repeat on the same event type is a 409.
+     */
+    public ?string $externalId = null;
+    /**
+     * Your own flat key/value data, echoed in responses and webhooks.
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
+    /**
+     * `none` sends the invitee and host no email or SMS.
+     */
+    public ?string $notifications = null;
+    /**
+     * `interested` takes no seat. Default `going`.
+     */
+    public ?string $rsvpStatus = null;
     public ?int $recurrenceCount = null;
     public ?int $durationMinutes = null;
     public ?\Calendoro\Models\CreateBookingRequestLocation $location = null;
@@ -7960,23 +8262,16 @@ final class Ideas2ContextPackDto extends Model
 
 final class Ideas2CreateRelayRequest extends Model
 {
-    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'participants' => ['participants', ['list', 'Calendoro\\Models\\Ideas2CreateRelayRequestParticipantsItem']], 'windowDays' => ['windowDays', null], 'expiresInDays' => ['expiresInDays', null], 'timeZone' => ['timeZone', null], 'locale' => ['locale', null]];
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'participants' => ['participants', ['list', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee']], 'windowDays' => ['windowDays', null], 'expiresInDays' => ['expiresInDays', null], 'timeZone' => ['timeZone', null], 'locale' => ['locale', null]];
     public ?string $eventTypeId = null;
     /**
-     * (at) var list<\Calendoro\Models\Ideas2CreateRelayRequestParticipantsItem>|null
+     * (at) var list<\Calendoro\Models\PublicCreateBookingRequestInvitee>|null
      */
     public ?array $participants = null;
     public ?int $windowDays = null;
     public ?int $expiresInDays = null;
     public ?string $timeZone = null;
     public ?string $locale = null;
-}
-
-final class Ideas2CreateRelayRequestParticipantsItem extends Model
-{
-    public const FIELDS = ['name' => ['name', null], 'email' => ['email', null]];
-    public ?string $name = null;
-    public ?string $email = null;
 }
 
 final class Ideas2FairnessDto extends Model
@@ -8373,12 +8668,6 @@ final class IdeasNoShowRiskDtoFactorsItem extends Model
     public ?string $value = null;
 }
 
-final class IdeasPublicReceiptRequest extends Model
-{
-    public const FIELDS = ['token' => ['token', null]];
-    public ?string $token = null;
-}
-
 final class IdeasReceiptDto extends Model
 {
     public const FIELDS = ['receipt' => ['receipt', null], 'claims' => ['claims', 'Calendoro\\Models\\IdeasReceiptDtoClaims']];
@@ -8505,36 +8794,59 @@ final class ImportsListResponse extends Model
 
 final class ImportsRunDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'source' => ['source', null], 'mode' => ['mode', null], 'bookings' => ['bookings', null], 'status' => ['status', null], 'errorCode' => ['errorCode', null], 'counts' => ['counts', 'Calendoro\\Models\\ImportsRunDtoCounts'], 'notices' => ['notices', ['list', 'Calendoro\\Models\\ImportsRunDtoNoticesItem']], 'createdAt' => ['createdAt', null], 'finishedAt' => ['finishedAt', null]];
+    public const FIELDS = ['id' => ['id', null], 'source' => ['source', null], 'mode' => ['mode', null], 'bookings' => ['bookings', null], 'status' => ['status', null], 'errorCode' => ['errorCode', null], 'dryRun' => ['dryRun', null], 'counts' => ['counts', 'Calendoro\\Models\\ImportsRunDtoCounts'], 'notices' => ['notices', ['list', 'Calendoro\\Models\\ImportsRunDtoNoticesItem']], 'mapping' => ['mapping', ['list', 'Calendoro\\Models\\ImportsRunDtoMappingItem']], 'createdAt' => ['createdAt', null], 'finishedAt' => ['finishedAt', null], 'rolledBackAt' => ['rolledBackAt', null]];
     public ?string $id = null;
     public ?string $source = null;
     public ?string $mode = null;
     public ?string $bookings = null;
     public ?string $status = null;
     public ?string $errorCode = null;
+    public ?bool $dryRun = null;
     public ?\Calendoro\Models\ImportsRunDtoCounts $counts = null;
     /**
      * (at) var list<\Calendoro\Models\ImportsRunDtoNoticesItem>|null
      */
     public ?array $notices = null;
+    /**
+     * (at) var list<\Calendoro\Models\ImportsRunDtoMappingItem>|null
+     */
+    public ?array $mapping = null;
     public ?string $createdAt = null;
     public ?string $finishedAt = null;
+    public ?string $rolledBackAt = null;
 }
 
 final class ImportsRunDtoCounts extends Model
 {
-    public const FIELDS = ['eventTypes' => ['eventTypes', null], 'schedules' => ['schedules', null], 'bookings' => ['bookings', null], 'duplicates' => ['duplicates', null], 'failed' => ['failed', null]];
+    public const FIELDS = ['eventTypes' => ['eventTypes', null], 'schedules' => ['schedules', null], 'bookings' => ['bookings', null], 'contacts' => ['contacts', null], 'routingForms' => ['routingForms', null], 'webhooks' => ['webhooks', null], 'linkAliases' => ['linkAliases', null], 'duplicates' => ['duplicates', null], 'skipped' => ['skipped', null], 'failed' => ['failed', null]];
     public ?int $eventTypes = null;
     public ?int $schedules = null;
     public ?int $bookings = null;
+    public ?int $contacts = null;
+    public ?int $routingForms = null;
+    public ?int $webhooks = null;
+    public ?int $linkAliases = null;
     public ?int $duplicates = null;
+    public ?int $skipped = null;
     public ?int $failed = null;
+}
+
+final class ImportsRunDtoMappingItem extends Model
+{
+    public const FIELDS = ['kind' => ['kind', null], 'sourceId' => ['sourceId', null], 'targetId' => ['targetId', null], 'sourceUrl' => ['sourceUrl', null], 'aliasPath' => ['aliasPath', null]];
+    public ?string $kind = null;
+    public ?string $sourceId = null;
+    public ?string $targetId = null;
+    public ?string $sourceUrl = null;
+    public ?string $aliasPath = null;
 }
 
 final class ImportsRunDtoNoticesItem extends Model
 {
-    public const FIELDS = ['row' => ['row', null], 'message' => ['message', null]];
+    public const FIELDS = ['row' => ['row', null], 'kind' => ['kind', null], 'sourceId' => ['sourceId', null], 'message' => ['message', null]];
     public ?int $row = null;
+    public ?string $kind = null;
+    public ?string $sourceId = null;
     public ?string $message = null;
 }
 
@@ -8554,6 +8866,52 @@ final class ImportsUploadCsvRequest extends Model
     public ?string $timeZone = null;
     public ?string $bookings = null;
     public ?bool $dayFirst = null;
+}
+
+final class ImportsV2Request extends Model
+{
+    public const FIELDS = ['source' => ['source', null], 'credentials' => ['credentials', 'Calendoro\\Models\\ImportsV2RequestCredentials'], 'include' => ['include', ['list', null]], 'bookings' => ['bookings', 'Calendoro\\Models\\ImportsV2RequestBookings'], 'options' => ['options', 'Calendoro\\Models\\ImportsV2RequestOptions']];
+    public ?string $source = null;
+    public ?\Calendoro\Models\ImportsV2RequestCredentials $credentials = null;
+    /**
+     * (at) var list<string>|null
+     */
+    public ?array $include = null;
+    public ?\Calendoro\Models\ImportsV2RequestBookings $bookings = null;
+    public ?\Calendoro\Models\ImportsV2RequestOptions $options = null;
+}
+
+final class ImportsV2RequestBookings extends Model
+{
+    public const FIELDS = ['range' => ['range', null], 'from' => ['from', null]];
+    public ?string $range = null;
+    public ?string $from = null;
+}
+
+final class ImportsV2RequestCredentials extends Model
+{
+    public const FIELDS = ['apiKey' => ['apiKey', null], 'userId' => ['userId', null], 'accountId' => ['accountId', null], 'oauthConnectionId' => ['oauthConnectionId', null]];
+    public ?string $apiKey = null;
+    public ?string $userId = null;
+    public ?string $accountId = null;
+    public ?string $oauthConnectionId = null;
+}
+
+final class ImportsV2RequestOptions extends Model
+{
+    public const FIELDS = ['dryRun' => ['dryRun', null], 'notify' => ['notify', null], 'fireWebhooks' => ['fireWebhooks', null], 'createLinkAliases' => ['createLinkAliases', null]];
+    public ?bool $dryRun = null;
+    public ?bool $notify = null;
+    public ?bool $fireWebhooks = null;
+    public ?bool $createLinkAliases = null;
+}
+
+final class ImportsV2StartDto extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'status' => ['status', null], 'dryRun' => ['dryRun', null]];
+    public ?string $id = null;
+    public ?string $status = null;
+    public ?bool $dryRun = null;
 }
 
 final class InsightsCreateWrongAssignmentRequest extends Model
@@ -8882,6 +9240,66 @@ final class InsightsWrongAssignmentDto extends Model
     public ?string $createdAt = null;
 }
 
+final class LinkAliasBulkRequest extends Model
+{
+    public const FIELDS = ['aliases' => ['aliases', ['list', 'Calendoro\\Models\\LinkAliasCreate2']]];
+    /**
+     * (at) var list<\Calendoro\Models\LinkAliasCreate2>|null
+     */
+    public ?array $aliases = null;
+}
+
+final class LinkAliasCreate2 extends Model
+{
+    public const FIELDS = ['path' => ['path', null], 'target' => ['target', 'Calendoro\\Models\\ParityPatchTestsQuery'], 'source' => ['source', null], 'preserveQuery' => ['preserveQuery', null]];
+    public ?string $path = null;
+    public ?\Calendoro\Models\ParityPatchTestsQuery $target = null;
+    public ?string $source = null;
+    public ?bool $preserveQuery = null;
+}
+
+final class LinkAliasDto extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'url' => ['url', null], 'path' => ['path', null], 'target' => ['target', 'Calendoro\\Models\\LinkAliasDtoTarget'], 'source' => ['source', null], 'preserveQuery' => ['preserveQuery', null]];
+    public ?string $id = null;
+    public ?string $url = null;
+    public ?string $path = null;
+    public ?\Calendoro\Models\LinkAliasDtoTarget $target = null;
+    public ?string $source = null;
+    public ?bool $preserveQuery = null;
+}
+
+final class LinkAliasDtoTarget extends Model
+{
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null]];
+    public ?string $eventTypeId = null;
+}
+
+final class LinkAliasResolveDto extends Model
+{
+    public const FIELDS = ['username' => ['username', null], 'slug' => ['slug', null], 'location' => ['location', null], 'params' => ['params', ['map', null]]];
+    public ?string $username = null;
+    public ?string $slug = null;
+    public ?string $location = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $params = null;
+}
+
+final class LinkAliasesBulkResponse extends Model
+{
+    public const FIELDS = ['data' => ['data', ['list', 'Calendoro\\Models\\LinkAliasDto']], 'nextCursor' => ['nextCursor', null]];
+    /**
+     * (at) var list<\Calendoro\Models\LinkAliasDto>|null
+     */
+    public ?array $data = null;
+    /**
+     * Pass as `cursor` to get the next page; null on the last page.
+     */
+    public ?string $nextCursor = null;
+}
+
 final class LinksCreateRequest extends Model
 {
     public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'label' => ['label', null], 'singleUse' => ['singleUse', null], 'maxUses' => ['maxUses', null], 'expiresAt' => ['expiresAt', null], 'durationMinutes' => ['durationMinutes', null], 'availableFrom' => ['availableFrom', null], 'availableUntil' => ['availableUntil', null], 'prefill' => ['prefill', 'Calendoro\\Models\\LinksCreateRequestPrefill']];
@@ -9049,10 +9467,10 @@ final class LinksPrefillDto extends Model
 
 final class LinksPublicBookingRequest extends Model
 {
-    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\Ideas2CreateRelayRequestParticipantsItem'], 'answers' => ['answers', ['map', null]], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust']];
+    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust']];
     public ?string $startAt = null;
     public ?string $timeZone = null;
-    public ?\Calendoro\Models\Ideas2CreateRelayRequestParticipantsItem $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * (at) var array<string, string>|null
      */
@@ -9606,7 +10024,7 @@ final class ManagedCreateTemplateRequest extends Model
 
 final class ManagedCreateTemplateRequestEventType extends Model
 {
-    public const FIELDS = ['title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto2']], 'published' => ['published', null], 'kind' => ['kind', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto2'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto2']];
+    public const FIELDS = ['title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto2']], 'published' => ['published', null], 'kind' => ['kind', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto2'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto2'], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]]];
     /**
      * Name invitees see.
      */
@@ -9661,6 +10079,14 @@ final class ManagedCreateTemplateRequestEventType extends Model
     public ?bool $requiresConfirmation = null;
     public ?\Calendoro\Models\EventTypeRecurrenceDto2 $recurrence = null;
     public ?\Calendoro\Models\EventTypeSettingsDto2 $settings = null;
+    /**
+     * Your own id for this event type, unique per organization.
+     */
+    public ?string $externalId = null;
+    /**
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
 }
 
 final class ManagedEventTypeLocksDto extends Model
@@ -11123,6 +11549,12 @@ final class ParityPatchTestDto extends Model
     public ?string $testedAt = null;
 }
 
+final class ParityPatchTestsQuery extends Model
+{
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null]];
+    public ?string $eventTypeId = null;
+}
+
 final class ParityPickSpotRequest extends Model
 {
     public const FIELDS = ['token' => ['token', null], 'spot' => ['spot', null]];
@@ -11426,6 +11858,12 @@ final class ParityTriggerRunDto extends Model
     public const FIELDS = ['assigned' => ['assigned', null], 'skipped' => ['skipped', null]];
     public ?int $assigned = null;
     public ?int $skipped = null;
+}
+
+final class ParityUnlockPageRequest extends Model
+{
+    public const FIELDS = ['password' => ['password', null]];
+    public ?string $password = null;
 }
 
 final class ParityUploadFileRequest extends Model
@@ -11777,6 +12215,61 @@ final class PaymentsRefundRequest extends Model
     public ?int $amountMinor = null;
 }
 
+final class PlatformCreateTenantRequest extends Model
+{
+    public const FIELDS = ['externalId' => ['externalId', null], 'name' => ['name', null], 'timeZone' => ['timeZone', null], 'owner' => ['owner', 'Calendoro\\Models\\CommercePaymentLinkCheckoutRequest']];
+    /**
+     * Your id for this customer. Unique per app.
+     */
+    public ?string $externalId = null;
+    public ?string $name = null;
+    public ?string $timeZone = null;
+    public ?\Calendoro\Models\CommercePaymentLinkCheckoutRequest $owner = null;
+}
+
+final class PlatformCreateTenantResponse extends Model
+{
+    public const FIELDS = ['accessToken' => ['accessToken', null], 'refreshToken' => ['refreshToken', null], 'expiresIn' => ['expiresIn', null], 'organizationId' => ['organizationId', null], 'userId' => ['userId', null], 'claimUrl' => ['claimUrl', null]];
+    public ?string $accessToken = null;
+    public ?string $refreshToken = null;
+    public ?int $expiresIn = null;
+    public ?string $organizationId = null;
+    public ?string $userId = null;
+    public ?string $claimUrl = null;
+}
+
+final class PlatformListTenantsResponse extends Model
+{
+    public const FIELDS = ['data' => ['data', ['list', 'Calendoro\\Models\\PlatformTenantDto']], 'nextCursor' => ['nextCursor', null]];
+    /**
+     * (at) var list<\Calendoro\Models\PlatformTenantDto>|null
+     */
+    public ?array $data = null;
+    /**
+     * Pass as `cursor` to get the next page; null on the last page.
+     */
+    public ?string $nextCursor = null;
+}
+
+final class PlatformTenantDto extends Model
+{
+    public const FIELDS = ['organizationId' => ['organizationId', null], 'externalId' => ['externalId', null], 'name' => ['name', null], 'ownerUserId' => ['ownerUserId', null], 'claimed' => ['claimed', null], 'createdAt' => ['createdAt', null]];
+    public ?string $organizationId = null;
+    public ?string $externalId = null;
+    public ?string $name = null;
+    public ?string $ownerUserId = null;
+    public ?bool $claimed = null;
+    public ?string $createdAt = null;
+}
+
+final class PlatformTokenPair extends Model
+{
+    public const FIELDS = ['accessToken' => ['accessToken', null], 'refreshToken' => ['refreshToken', null], 'expiresIn' => ['expiresIn', null]];
+    public ?string $accessToken = null;
+    public ?string $refreshToken = null;
+    public ?int $expiresIn = null;
+}
+
 final class PollBestDto extends Model
 {
     public const FIELDS = ['startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'score' => ['score', null], 'yes' => ['yes', null], 'maybe' => ['maybe', null]];
@@ -12006,7 +12499,7 @@ final class PreviewHolidaysResponse extends Model
 
 final class PublicBookingDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'status' => ['status', null], 'eventTypeId' => ['eventTypeId', null], 'hostId' => ['hostId', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\BookingDtoInvitee'], 'answers' => ['answers', ['map', null]], 'answerFiles' => ['answerFiles', ['map', null]], 'location' => ['location', null], 'cancelledAt' => ['cancelledAt', null], 'cancelReason' => ['cancelReason', null], 'createdAt' => ['createdAt', null], 'manageUrl' => ['manageUrl', null], 'seriesId' => ['seriesId', null], 'completedAt' => ['completedAt', null], 'noShowAt' => ['noShowAt', null], 'checkoutUrl' => ['checkoutUrl', null], 'guests' => ['guests', ['list', null]], 'rescheduleRequest' => ['rescheduleRequest', 'Calendoro\\Models\\BookingDtoRescheduleRequest'], 'host' => ['host', 'Calendoro\\Models\\PublicPageDtoHost'], 'eventType' => ['eventType', 'Calendoro\\Models\\PublicBookingDtoEventType'], 'rescheduleTimes' => ['rescheduleTimes', ['list', null]], 'policy' => ['policy', 'Calendoro\\Models\\PublicBookingDtoPolicy'], 'guestsLeft' => ['guestsLeft', null], 'attendees' => ['attendees', ['list', null]], 'recordingConsent' => ['recordingConsent', null]];
+    public const FIELDS = ['id' => ['id', null], 'status' => ['status', null], 'eventTypeId' => ['eventTypeId', null], 'hostId' => ['hostId', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\BookingDtoInvitee'], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]], 'rsvpStatus' => ['rsvpStatus', null], 'answers' => ['answers', ['map', null]], 'answerFiles' => ['answerFiles', ['map', null]], 'location' => ['location', null], 'cancelledAt' => ['cancelledAt', null], 'cancelReason' => ['cancelReason', null], 'createdAt' => ['createdAt', null], 'manageUrl' => ['manageUrl', null], 'seriesId' => ['seriesId', null], 'completedAt' => ['completedAt', null], 'noShowAt' => ['noShowAt', null], 'checkoutUrl' => ['checkoutUrl', null], 'guests' => ['guests', ['list', null]], 'rescheduleRequest' => ['rescheduleRequest', 'Calendoro\\Models\\BookingDtoRescheduleRequest'], 'host' => ['host', 'Calendoro\\Models\\PublicPageDtoHost'], 'eventType' => ['eventType', 'Calendoro\\Models\\PublicBookingDtoEventType'], 'rescheduleTimes' => ['rescheduleTimes', ['list', null]], 'policy' => ['policy', 'Calendoro\\Models\\PublicBookingDtoPolicy'], 'guestsLeft' => ['guestsLeft', null], 'attendees' => ['attendees', ['list', null]], 'recordingConsent' => ['recordingConsent', null]];
     /**
      * Booking id, prefixed `bkg_`.
      */
@@ -12039,6 +12532,19 @@ final class PublicBookingDto extends Model
      * The person who booked.
      */
     public ?\Calendoro\Models\BookingDtoInvitee $invitee = null;
+    /**
+     * Your own id for this booking, unique per event type.
+     */
+    public ?string $externalId = null;
+    /**
+     * Your own flat key/value data.
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
+    /**
+     * Only `going` takes a seat.
+     */
+    public ?string $rsvpStatus = null;
     /**
      * Booking question answers by question id. A file question's answer is its upload id.
      * (at) var array<string, string>|null
@@ -12131,7 +12637,7 @@ final class PublicCancelRequest extends Model
 
 final class PublicCreateBookingRequest extends Model
 {
-    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'routingToken' => ['routingToken', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null]];
+    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'routingToken' => ['routingToken', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null]];
     /**
      * An instant returned by getSlots. Anything else is likely to fail with `slot_unavailable`.
      */
@@ -12140,10 +12646,7 @@ final class PublicCreateBookingRequest extends Model
      * Invitee's IANA zone, used in their emails.
      */
     public ?string $timeZone = null;
-    /**
-     * Who the meeting is booked for.
-     */
-    public ?\Calendoro\Models\CreateBookingRequestInvitee $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * Answers to the event type's questions, by question id.
      * (at) var array<string, string>|null
@@ -12164,6 +12667,13 @@ final class PublicCreateBookingRequest extends Model
     public ?string $pageAccess = null;
     public ?string $reservation = null;
     public ?bool $dryRun = null;
+}
+
+final class PublicCreateBookingRequestInvitee extends Model
+{
+    public const FIELDS = ['name' => ['name', null], 'email' => ['email', null]];
+    public ?string $name = null;
+    public ?string $email = null;
 }
 
 final class PublicCreateBookingRequestTrust extends Model
@@ -16227,7 +16737,7 @@ final class ServicesPriceDto extends Model
 
 final class ServicesPublicBookingRequest extends Model
 {
-    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\CreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'serviceId' => ['serviceId', null], 'locationId' => ['locationId', null], 'staffId' => ['staffId', null], 'phone' => ['phone', null]];
+    public const FIELDS = ['startAt' => ['startAt', null], 'timeZone' => ['timeZone', null], 'invitee' => ['invitee', 'Calendoro\\Models\\PublicCreateBookingRequestInvitee'], 'answers' => ['answers', ['map', null]], 'recurrenceCount' => ['recurrenceCount', null], 'durationMinutes' => ['durationMinutes', null], 'location' => ['location', 'Calendoro\\Models\\CreateBookingRequestLocation'], 'guests' => ['guests', ['list', null]], 'seats' => ['seats', null], 'locale' => ['locale', null], 'trust' => ['trust', 'Calendoro\\Models\\PublicCreateBookingRequestTrust'], 'voiceConsentProof' => ['voiceConsentProof', null], 'pageAccess' => ['pageAccess', null], 'reservation' => ['reservation', null], 'dryRun' => ['dryRun', null], 'serviceId' => ['serviceId', null], 'locationId' => ['locationId', null], 'staffId' => ['staffId', null], 'phone' => ['phone', null]];
     /**
      * An instant returned by getSlots. Anything else is likely to fail with `slot_unavailable`.
      */
@@ -16236,10 +16746,7 @@ final class ServicesPublicBookingRequest extends Model
      * Invitee's IANA zone, used in their emails.
      */
     public ?string $timeZone = null;
-    /**
-     * Who the meeting is booked for.
-     */
-    public ?\Calendoro\Models\CreateBookingRequestInvitee $invitee = null;
+    public ?\Calendoro\Models\PublicCreateBookingRequestInvitee $invitee = null;
     /**
      * Answers to the event type's questions, by question id.
      * (at) var array<string, string>|null
@@ -17012,20 +17519,40 @@ final class TrustLdapDto extends Model
 
 final class TrustLegalDto extends Model
 {
-    public const FIELDS = ['cookieBanner' => ['cookieBanner', null], 'cookieText' => ['cookieText', null], 'privacyUrl' => ['privacyUrl', null], 'privacyText' => ['privacyText', null]];
+    public const FIELDS = ['cookieBanner' => ['cookieBanner', null], 'cookieText' => ['cookieText', null], 'privacyUrl' => ['privacyUrl', null], 'privacyText' => ['privacyText', null], 'cmpProvider' => ['cmpProvider', null], 'cmpConfig' => ['cmpConfig', ['map', null]], 'chatProvider' => ['chatProvider', null], 'chatConfig' => ['chatConfig', ['map', null]]];
     public ?bool $cookieBanner = null;
     public ?string $cookieText = null;
     public ?string $privacyUrl = null;
     public ?string $privacyText = null;
+    public ?string $cmpProvider = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $cmpConfig = null;
+    public ?string $chatProvider = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $chatConfig = null;
 }
 
 final class TrustLegalDto2 extends Model
 {
-    public const FIELDS = ['cookieBanner' => ['cookieBanner', null], 'cookieText' => ['cookieText', null], 'privacyUrl' => ['privacyUrl', null], 'privacyText' => ['privacyText', null]];
+    public const FIELDS = ['cookieBanner' => ['cookieBanner', null], 'cookieText' => ['cookieText', null], 'privacyUrl' => ['privacyUrl', null], 'privacyText' => ['privacyText', null], 'cmpProvider' => ['cmpProvider', null], 'cmpConfig' => ['cmpConfig', ['map', null]], 'chatProvider' => ['chatProvider', null], 'chatConfig' => ['chatConfig', ['map', null]]];
     public ?bool $cookieBanner = null;
     public ?string $cookieText = null;
     public ?string $privacyUrl = null;
     public ?string $privacyText = null;
+    public ?string $cmpProvider = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $cmpConfig = null;
+    public ?string $chatProvider = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $chatConfig = null;
 }
 
 final class TrustListBlocklistResponse extends Model
@@ -17081,11 +17608,21 @@ final class TrustPublicConfigDto extends Model
 
 final class TrustPublicLegalDto extends Model
 {
-    public const FIELDS = ['cookieBanner' => ['cookieBanner', null], 'cookieText' => ['cookieText', null], 'privacyUrl' => ['privacyUrl', null], 'privacyText' => ['privacyText', null], 'organization' => ['organization', null]];
+    public const FIELDS = ['cookieBanner' => ['cookieBanner', null], 'cookieText' => ['cookieText', null], 'privacyUrl' => ['privacyUrl', null], 'privacyText' => ['privacyText', null], 'cmpProvider' => ['cmpProvider', null], 'cmpConfig' => ['cmpConfig', ['map', null]], 'chatProvider' => ['chatProvider', null], 'chatConfig' => ['chatConfig', ['map', null]], 'organization' => ['organization', null]];
     public ?bool $cookieBanner = null;
     public ?string $cookieText = null;
     public ?string $privacyUrl = null;
     public ?string $privacyText = null;
+    public ?string $cmpProvider = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $cmpConfig = null;
+    public ?string $chatProvider = null;
+    /**
+     * (at) var array<string, string>|null
+     */
+    public ?array $chatConfig = null;
     public ?string $organization = null;
 }
 
@@ -17191,7 +17728,7 @@ final class UpdateCalendarConnectionRequest extends Model
 
 final class UpdateEventTypeRequest extends Model
 {
-    public const FIELDS = ['slug' => ['slug', null], 'title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto2']], 'published' => ['published', null], 'kind' => ['kind', null], 'teamId' => ['teamId', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto2'], 'roundRobin' => ['roundRobin', 'Calendoro\\Models\\RoundRobinSettingsDto2'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto2']];
+    public const FIELDS = ['slug' => ['slug', null], 'title' => ['title', null], 'description' => ['description', null], 'durationMinutes' => ['durationMinutes', null], 'slotIncrementMinutes' => ['slotIncrementMinutes', null], 'bufferBeforeMinutes' => ['bufferBeforeMinutes', null], 'bufferAfterMinutes' => ['bufferAfterMinutes', null], 'minimumGapMinutes' => ['minimumGapMinutes', null], 'minimumNoticeMinutes' => ['minimumNoticeMinutes', null], 'maxHorizonDays' => ['maxHorizonDays', null], 'dailyLimit' => ['dailyLimit', null], 'weeklyLimit' => ['weeklyLimit', null], 'reminderMinutesBefore' => ['reminderMinutesBefore', null], 'location' => ['location', null], 'questions' => ['questions', ['list', 'Calendoro\\Models\\QuestionDto2']], 'published' => ['published', null], 'kind' => ['kind', null], 'teamId' => ['teamId', null], 'seats' => ['seats', null], 'requiresConfirmation' => ['requiresConfirmation', null], 'recurrence' => ['recurrence', 'Calendoro\\Models\\EventTypeRecurrenceDto2'], 'roundRobin' => ['roundRobin', 'Calendoro\\Models\\RoundRobinSettingsDto2'], 'settings' => ['settings', 'Calendoro\\Models\\EventTypeSettingsDto2'], 'externalId' => ['externalId', null], 'metadata' => ['metadata', ['map', null]]];
     /**
      * Last path segment of the public booking link.
      */
@@ -17264,6 +17801,15 @@ final class UpdateEventTypeRequest extends Model
     public ?\Calendoro\Models\EventTypeRecurrenceDto2 $recurrence = null;
     public ?\Calendoro\Models\RoundRobinSettingsDto2 $roundRobin = null;
     public ?\Calendoro\Models\EventTypeSettingsDto2 $settings = null;
+    /**
+     * Your own id for this event type, unique per organization.
+     */
+    public ?string $externalId = null;
+    /**
+     * Your own flat key/value data (max 50 keys).
+     * (at) var array<string, mixed>|null
+     */
+    public ?array $metadata = null;
 }
 
 final class UpdatePollRequest extends Model
@@ -17307,7 +17853,7 @@ final class UpdateUserRequest extends Model
 
 final class UpdateWebhookRequest extends Model
 {
-    public const FIELDS = ['url' => ['url', null], 'events' => ['events', ['list', null]], 'active' => ['active', null], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'payloadTemplate' => ['payloadTemplate', null], 'customHeaders' => ['customHeaders', ['map', null]], 'version' => ['version', null], 'userIds' => ['userIds', ['list', null]], 'teamIds' => ['teamIds', ['list', null]]];
+    public const FIELDS = ['url' => ['url', null], 'events' => ['events', ['list', null]], 'active' => ['active', null], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'payloadTemplate' => ['payloadTemplate', null], 'customHeaders' => ['customHeaders', ['map', null]], 'version' => ['version', null], 'payloadFormat' => ['payloadFormat', null], 'userIds' => ['userIds', ['list', null]], 'teamIds' => ['teamIds', ['list', null]], 'startingSoonOffsetsMinutes' => ['startingSoonOffsetsMinutes', ['list', null]]];
     public ?string $url = null;
     /**
      * (at) var list<string>|null
@@ -17324,6 +17870,7 @@ final class UpdateWebhookRequest extends Model
      */
     public ?array $customHeaders = null;
     public ?string $version = null;
+    public ?string $payloadFormat = null;
     /**
      * (at) var list<string>|null
      */
@@ -17332,6 +17879,10 @@ final class UpdateWebhookRequest extends Model
      * (at) var list<string>|null
      */
     public ?array $teamIds = null;
+    /**
+     * (at) var list<int>|null
+     */
+    public ?array $startingSoonOffsetsMinutes = null;
 }
 
 final class UserDto extends Model
@@ -18002,6 +18553,40 @@ final class WebhookBookingRescheduledEventData extends Model
     public ?string $previousStartAt = null;
 }
 
+final class WebhookBookingStartingSoonEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookBookingStartingSoonEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookBookingStartingSoonEventData $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookBookingStartingSoonEventData extends Model
+{
+    public const FIELDS = ['booking' => ['booking', 'Calendoro\\Models\\BookingDto'], 'offsetMinutes' => ['offsetMinutes', null]];
+    public ?\Calendoro\Models\BookingDto $booking = null;
+    public ?int $offsetMinutes = null;
+}
+
 final class WebhookBookingUpdatedEvent extends Model
 {
     public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookBookingUpdatedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
@@ -18180,7 +18765,7 @@ final class WebhookDeliveryDto extends Model
 
 final class WebhookEndpointDto extends Model
 {
-    public const FIELDS = ['id' => ['id', null], 'url' => ['url', null], 'events' => ['events', ['list', null]], 'active' => ['active', null], 'createdAt' => ['createdAt', null], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'payloadTemplate' => ['payloadTemplate', null], 'customHeaderNames' => ['customHeaderNames', ['list', null]], 'version' => ['version', null], 'userIds' => ['userIds', ['list', null]], 'teamIds' => ['teamIds', ['list', null]]];
+    public const FIELDS = ['id' => ['id', null], 'url' => ['url', null], 'events' => ['events', ['list', null]], 'active' => ['active', null], 'createdAt' => ['createdAt', null], 'eventTypeIds' => ['eventTypeIds', ['list', null]], 'payloadTemplate' => ['payloadTemplate', null], 'customHeaderNames' => ['customHeaderNames', ['list', null]], 'version' => ['version', null], 'payloadFormat' => ['payloadFormat', null], 'userIds' => ['userIds', ['list', null]], 'teamIds' => ['teamIds', ['list', null]], 'startingSoonOffsetsMinutes' => ['startingSoonOffsetsMinutes', ['list', null]]];
     /**
      * Endpoint id, prefixed `whk_`.
      */
@@ -18218,6 +18803,10 @@ final class WebhookEndpointDto extends Model
      */
     public ?string $version = null;
     /**
+     * Body format: `calendoro` (default), `calendly_v2` or `calcom_v2`; the latter two only deliver events they have a mapping for and ignore payloadTemplate and version.
+     */
+    public ?string $payloadFormat = null;
+    /**
      * Scope: only events about these users (as host or owner). Empty with empty teamIds means the whole organization.
      * (at) var list<string>|null
      */
@@ -18227,6 +18816,11 @@ final class WebhookEndpointDto extends Model
      * (at) var list<string>|null
      */
     public ?array $teamIds = null;
+    /**
+     * Minutes before a booking starts at which booking.starting_soon is sent to this endpoint; empty sends none.
+     * (at) var list<int>|null
+     */
+    public ?array $startingSoonOffsetsMinutes = null;
 }
 
 final class WebhookEventTypeCreatedEvent extends Model
@@ -18296,6 +18890,141 @@ final class WebhookEventTypeUpdatedEvent extends Model
      */
     public ?string $createdAt = null;
     public ?\Calendoro\Models\EventTypeDto $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookExternalEventDeletedEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookExternalEventUpsertedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookExternalEventUpsertedEventData $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookExternalEventUpsertedEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookExternalEventUpsertedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookExternalEventUpsertedEventData $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookExternalEventUpsertedEventData extends Model
+{
+    public const FIELDS = ['externalId' => ['externalId', null], 'title' => ['title', null], 'startAt' => ['startAt', null], 'endAt' => ['endAt', null], 'allDay' => ['allDay', null], 'status' => ['status', null], 'url' => ['url', null], 'kind' => ['kind', null], 'blocksAvailability' => ['blocksAvailability', null]];
+    public ?string $externalId = null;
+    public ?string $title = null;
+    public ?string $startAt = null;
+    public ?string $endAt = null;
+    public ?bool $allDay = null;
+    public ?string $status = null;
+    public ?string $url = null;
+    public ?string $kind = null;
+    public ?bool $blocksAvailability = null;
+}
+
+final class WebhookImportCompletedEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookImportCompletedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookImportCompletedEventData $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookImportCompletedEventData extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'source' => ['source', null], 'dryRun' => ['dryRun', null], 'counts' => ['counts', ['map', null]], 'errorCode' => ['errorCode', null]];
+    public ?string $id = null;
+    public ?string $source = null;
+    public ?bool $dryRun = null;
+    /**
+     * (at) var array<string, float>|null
+     */
+    public ?array $counts = null;
+    public ?string $errorCode = null;
+}
+
+final class WebhookImportFailedEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookImportCompletedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookImportCompletedEventData $data = null;
     /**
      * Present on version 2 endpoints.
      */
@@ -18722,6 +19451,43 @@ final class WebhookMeetingStartedEvent extends Model
     public ?string $eventTypeId = null;
 }
 
+final class WebhookOccurrenceCancelledEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookOccurrenceCancelledEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookOccurrenceCancelledEventData $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookOccurrenceCancelledEventData extends Model
+{
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'occurrenceId' => ['occurrenceId', null], 'startAt' => ['startAt', null], 'reason' => ['reason', null], 'cancelledBookings' => ['cancelledBookings', null]];
+    public ?string $eventTypeId = null;
+    public ?string $occurrenceId = null;
+    public ?string $startAt = null;
+    public ?string $reason = null;
+    public ?int $cancelledBookings = null;
+}
+
 final class WebhookOutOfOfficeCreatedEvent extends Model
 {
     public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookOutOfOfficeCreatedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
@@ -19075,6 +19841,41 @@ final class WebhookRoutingWrongAssignmentEventData extends Model
     public ?string $correctHostId = null;
     public ?string $reason = null;
     public ?string $formId = null;
+}
+
+final class WebhookSeatsChangedEvent extends Model
+{
+    public const FIELDS = ['id' => ['id', null], 'type' => ['type', null], 'createdAt' => ['createdAt', null], 'data' => ['data', 'Calendoro\\Models\\WebhookSeatsChangedEventData'], 'version' => ['version', null], 'bookingId' => ['bookingId', null], 'eventTypeId' => ['eventTypeId', null]];
+    /**
+     * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+     */
+    public ?string $id = null;
+    public ?string $type = null;
+    /**
+     * When it happened, an ISO 8601 instant.
+     */
+    public ?string $createdAt = null;
+    public ?\Calendoro\Models\WebhookSeatsChangedEventData $data = null;
+    /**
+     * Present on version 2 endpoints.
+     */
+    public ?string $version = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $bookingId = null;
+    /**
+     * Version 2 endpoints only.
+     */
+    public ?string $eventTypeId = null;
+}
+
+final class WebhookSeatsChangedEventData extends Model
+{
+    public const FIELDS = ['eventTypeId' => ['eventTypeId', null], 'occurrenceStartAt' => ['occurrenceStartAt', null], 'seatsLeft' => ['seatsLeft', null]];
+    public ?string $eventTypeId = null;
+    public ?string $occurrenceStartAt = null;
+    public ?int $seatsLeft = null;
 }
 
 final class WebhookSecretResponse extends Model

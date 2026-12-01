@@ -109,7 +109,7 @@ abstract class BaseClient
         ?string $apiKey = null,
         ?string $oauthToken = null,
         ?string $sessionToken = null,
-        string $baseUrl = 'https://api.calendoro.app',
+        string $baseUrl = 'https://api.calendoro.com',
         private float $timeout = 30.0,
         private int $maxRetries = 2,
     ) {

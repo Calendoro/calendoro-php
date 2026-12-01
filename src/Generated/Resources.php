@@ -40,7 +40,7 @@ final class AIAssistantResource
      *
      * Saves a reusable email template. Variables in double braces are filled from the booking.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function aiCreateEmailTemplate(\Calendoro\Models\AiEmailTemplateRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AiEmailTemplateDto
     {
@@ -64,7 +64,7 @@ final class AIAssistantResource
      *
      * Allows the time once (booking it outside normal availability) or declines it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function aiDecideExceptionRequest(string $id, \Calendoro\Models\AiDecideExceptionRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AiExceptionRequestDto2
     {
@@ -88,7 +88,7 @@ final class AIAssistantResource
      *
      * Deletes one of the caller's email templates.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function aiDeleteEmailTemplate(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -112,7 +112,7 @@ final class AIAssistantResource
      *
      * Drops a follow-up draft without sending it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function aiDiscardFollowupDraft(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -124,7 +124,7 @@ final class AIAssistantResource
      *
      * Writes a template subject and body from a short description of what the email is for.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `ai:use` scope.
      */
     public function aiDraftEmailTemplate(\Calendoro\Models\AiDraftTemplateRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AiDraftTemplateResponse
     {
@@ -136,7 +136,7 @@ final class AIAssistantResource
      *
      * Returns the organization's own email domain for the assistant, if any, and whether its MX record is verified.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function aiGetAgentDomain(?float $timeout = null): \Calendoro\Models\AiAgentDomainDto
     {
@@ -148,7 +148,7 @@ final class AIAssistantResource
      *
      * Returns the caller's scheduling assistant name, follow-up nudges, all-party agreement, SMS phone, follow-up drafts and the address people copy in.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function aiGetAssistSettings(?float $timeout = null): \Calendoro\Models\AiAssistSettingsDto
     {
@@ -172,7 +172,7 @@ final class AIAssistantResource
      *
      * Returns the caller's email agent address and status.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function aiGetEmailAgent(?float $timeout = null): \Calendoro\Models\AiEmailAgentDto
     {
@@ -208,7 +208,7 @@ final class AIAssistantResource
      *
      * Returns voice booking settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function aiGetVoiceSettings(?float $timeout = null): \Calendoro\Models\AiVoiceSettingsDto
     {
@@ -250,7 +250,7 @@ final class AIAssistantResource
      *
      * Lists messages the email agent handled.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function aiListEmailMessages(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AiListEmailMessagesResponse
     {
@@ -268,7 +268,7 @@ final class AIAssistantResource
      *
      * Lists the caller's reusable email templates.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function aiListEmailTemplates(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AiListEmailTemplatesResponse
     {
@@ -286,7 +286,7 @@ final class AIAssistantResource
      *
      * Lists times the assistant could not book because they break the caller's availability, waiting for the caller to allow or decline.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function aiListExceptionRequests(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AiListExceptionRequestsResponse
     {
@@ -304,7 +304,7 @@ final class AIAssistantResource
      *
      * Lists AI-written follow-up emails waiting for review after the caller's meetings, with how confident the AI was.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function aiListFollowupDrafts(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AiListFollowupDraftsResponse
     {
@@ -382,7 +382,7 @@ final class AIAssistantResource
      *
      * Sets the organization's own domain for the assistant's address. Needs organization admin rights.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function aiPutAgentDomain(\Calendoro\Models\AiPutAgentDomainRequest|array $body, ?float $timeout = null): \Calendoro\Models\AiAgentDomainDto
     {
@@ -394,7 +394,7 @@ final class AIAssistantResource
      *
      * Changes the caller's assistant settings. The SMS phone must be a number the caller already verified.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function aiPutAssistSettings(\Calendoro\Models\AiPutAssistSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\AiAssistSettingsDto
     {
@@ -406,7 +406,7 @@ final class AIAssistantResource
      *
      * Changes voice booking settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function aiPutVoiceSettings(\Calendoro\Models\AiPutVoiceSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\AiVoiceSettingsDto
     {
@@ -430,7 +430,7 @@ final class AIAssistantResource
      *
      * Sends a follow-up draft, optionally with an edited subject and body.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function aiSendFollowupDraft(string $id, \Calendoro\Models\AiSendFollowupRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AiFollowupDraftDto
     {
@@ -454,7 +454,7 @@ final class AIAssistantResource
      *
      * Creates published event types from a short description of the caller's work. Without a live AI model, sensible defaults are used.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `ai:use` scope.
      */
     public function aiSetupGenerate(\Calendoro\Models\AiSetupRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AiSetupResponse
     {
@@ -466,7 +466,7 @@ final class AIAssistantResource
      *
      * Turns the email agent on or off.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function aiUpdateEmailAgent(\Calendoro\Models\AiUpdateEmailAgentRequest|array $body, ?float $timeout = null): \Calendoro\Models\AiEmailAgentDto
     {
@@ -478,7 +478,7 @@ final class AIAssistantResource
      *
      * Changes one of the caller's email templates.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function aiUpdateEmailTemplate(string $id, \Calendoro\Models\AiEmailTemplateRequest|array $body, ?float $timeout = null): \Calendoro\Models\AiEmailTemplateDto
     {
@@ -514,7 +514,7 @@ final class AIAssistantResource
      *
      * Checks the domain's MX record points at Calendoro's inbound mail servers.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function aiVerifyAgentDomain(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AiAgentDomainDto
     {
@@ -570,7 +570,7 @@ final class APIKeysAndDeveloperToolsResource
      *
      * Creates an OAuth 2.1 client with redirect URIs and allowed scopes. The client secret is returned once.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function developerCreateOAuthApp(\Calendoro\Models\DeveloperCreateOAuthAppRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\DeveloperCreateOAuthAppResponse
     {
@@ -624,7 +624,7 @@ final class APIKeysAndDeveloperToolsResource
      *
      * Lists the OAuth apps registered by this organization.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function developerListOAuthApps(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\DeveloperListOAuthAppsResponse
     {
@@ -682,6 +682,18 @@ final class APIKeysAndDeveloperToolsResource
     }
 
     /**
+     * Update an OAuth app
+     *
+     * Turns platform tenant creation on or off for a confidential app. Needs the `platform:tenants` scope on the app.
+     *
+     * Needs a user session; API keys and OAuth tokens are refused.
+     */
+    public function developerUpdateOAuthApp(string $id, \Calendoro\Models\DeveloperUpdateOAuthAppRequest|array $body, ?float $timeout = null): \Calendoro\Models\DeveloperOAuthAppDto
+    {
+        return $this->c->request('PATCH', '/v1/developer/oauth-apps/{id}', pathParams: ['id' => $id], query: [], timeout: $timeout, body: $body, type: 'Calendoro\\Models\\DeveloperOAuthAppDto');
+    }
+
+    /**
      * List API keys
      *
      * Lists the caller's keys with name, prefix, scopes, expiry and last use. The secret itself is never returned.
@@ -697,6 +709,72 @@ final class APIKeysAndDeveloperToolsResource
     public function listApiKeysIter(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
     {
         return $this->c->paginate('GET', '/v1/api-keys', pathParams: [], query: ['cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\ApiKeyDto');
+    }
+
+    /**
+     * Claim an organization
+     *
+     * Signed in as the owner the app named, spends a claim link so the owner takes over the organization. The email is then marked verified.
+     *
+     * Needs a user session; API keys and OAuth tokens are refused.
+     */
+    public function platformClaim(string $token, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
+    {
+        return $this->c->request('POST', '/v1/public/claims/{token}', pathParams: ['token' => $token], query: [], timeout: $timeout, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\Ok');
+    }
+
+    /**
+     * Create a customer organization
+     *
+     * For an OAuth app with a client-credentials token: creates an organization and its passwordless owner, grants the app access as that owner and returns the token pair plus a 30-day one-time `claimUrl`. `externalId` is unique per app (409 carries the existing `organizationId`).
+     *
+     * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+     */
+    public function platformCreateTenant(\Calendoro\Models\PlatformCreateTenantRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\PlatformCreateTenantResponse
+    {
+        return $this->c->request('POST', '/v1/platform/tenants', pathParams: [], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\PlatformCreateTenantResponse');
+    }
+
+    /**
+     * Get an organization this app created
+     *
+     * Returns one organization created by the calling app.
+     *
+     * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+     */
+    public function platformGetTenant(string $id, ?float $timeout = null): \Calendoro\Models\PlatformTenantDto
+    {
+        return $this->c->request('GET', '/v1/platform/tenants/{id}', pathParams: ['id' => $id], query: [], timeout: $timeout, type: 'Calendoro\\Models\\PlatformTenantDto');
+    }
+
+    /**
+     * Re-issue an organization's tokens
+     *
+     * Revokes the app's earlier tokens for the organization's owner and returns a new access and refresh token.
+     *
+     * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+     */
+    public function platformIssueTenantTokens(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\PlatformTokenPair
+    {
+        return $this->c->request('POST', '/v1/platform/tenants/{id}/tokens', pathParams: ['id' => $id], query: [], timeout: $timeout, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\PlatformTokenPair');
+    }
+
+    /**
+     * List the organizations this app created
+     *
+     * Lists only organizations created by the calling app, optionally by `externalId`.
+     *
+     * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+     */
+    public function platformListTenants(?string $externalId = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\PlatformListTenantsResponse
+    {
+        return $this->c->request('GET', '/v1/platform/tenants', pathParams: [], query: ['externalId' => $externalId, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\PlatformListTenantsResponse');
+    }
+
+    /** Yields every item of platformListTenants, fetching pages as needed. */
+    public function platformListTenantsIter(?string $externalId = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
+    {
+        return $this->c->paginate('GET', '/v1/platform/tenants', pathParams: [], query: ['externalId' => $externalId, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\PlatformTenantDto');
     }
 
     /**
@@ -740,7 +818,7 @@ final class APIKeysAndDeveloperToolsResource
      *
      * Returns the MCP endpoint URL and the tools it offers, with the scope each one needs.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function surfacesGetMcpInfo(?float $timeout = null): \Calendoro\Models\SurfacesMcpInfoDto
     {
@@ -814,7 +892,7 @@ final class AccountResource
      *
      * Returns email verification, two-factor and related security state for the signed-in user, as the account settings page shows them.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function accountsGet(?float $timeout = null): \Calendoro\Models\AccountsDto
     {
@@ -910,7 +988,7 @@ final class AccountResource
      *
      * Returns operator announcements that should be shown to signed-in users right now.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function adminActiveAnnouncements(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AdminActiveAnnouncementsResponse
     {
@@ -940,7 +1018,7 @@ final class AccountResource
      *
      * Returns the signed-in user's interface and email language.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function getDomainsLocale(?float $timeout = null): \Calendoro\Models\DomainsLocaleDto
     {
@@ -952,7 +1030,7 @@ final class AccountResource
      *
      * Returns the signed-in user: id, email, name, username and time zone. API keys should use GET /v1/me instead.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function getMe(?float $timeout = null): \Calendoro\Models\UserDto
     {
@@ -964,7 +1042,7 @@ final class AccountResource
      *
      * Returns which first-run steps the signed-in user has finished.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function marketingGetOnboarding(?float $timeout = null): \Calendoro\Models\MarketingOnboardingDto
     {
@@ -976,7 +1054,7 @@ final class AccountResource
      *
      * Records which first-run steps the signed-in user has finished or dismissed.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function marketingPutOnboarding(\Calendoro\Models\MarketingPutOnboardingRequest|array $body, ?float $timeout = null): \Calendoro\Models\MarketingOnboardingDto
     {
@@ -1018,7 +1096,7 @@ final class AccountResource
      *
      * Sets the signed-in user's interface and email language.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function updateDomainsLocale(\Calendoro\Models\DomainsLocaleDto2|array $body, ?float $timeout = null): \Calendoro\Models\DomainsLocaleDto
     {
@@ -1030,7 +1108,7 @@ final class AccountResource
      *
      * Changes the signed-in user's name, username or default time zone. Changing the username changes their booking links.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function updateMe(\Calendoro\Models\UpdateUserRequest|array $body, ?float $timeout = null): \Calendoro\Models\UserDto
     {
@@ -1178,7 +1256,7 @@ final class AnalyticsResource
      *
      * Removes a host no-show record.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function insightsClearHostNoShow(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -1190,7 +1268,7 @@ final class AnalyticsResource
      *
      * Reports a meeting that went to the wrong person, feeding routing review.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `routing:write` scope.
      */
     public function insightsCreateWrongAssignment(\Calendoro\Models\InsightsCreateWrongAssignmentRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\InsightsWrongAssignmentDto
     {
@@ -1340,7 +1418,7 @@ final class AnalyticsResource
      *
      * Closes a report after review.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `routing:write` scope.
      */
     public function insightsResolveWrongAssignment(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\InsightsWrongAssignmentDto
     {
@@ -1352,7 +1430,7 @@ final class AnalyticsResource
      *
      * Records that the host missed a meeting.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function insightsSetHostNoShow(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -1376,7 +1454,7 @@ final class AnalyticsResource
      *
      * Turns post-meeting feedback emails on or off and sets their wording.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function insightsUpdateSettings(\Calendoro\Models\InsightsUpdateSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\InsightsSettingsDto
     {
@@ -1396,7 +1474,7 @@ final class AppleMessagesForBusinessResource
      *
      * Stops taking conversations for the organization's business id. Past messages stay in the inbox.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsDeleteApple(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -1408,7 +1486,7 @@ final class AppleMessagesForBusinessResource
      *
      * Whether this server has a messaging service provider for Apple Messages for Business, the organization's business id, auto-reply and the provider webhook URL.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsGetApple(?float $timeout = null): \Calendoro\Models\ChannelsAppleSettingsDto
     {
@@ -1420,7 +1498,7 @@ final class AppleMessagesForBusinessResource
      *
      * The messages of one conversation, oldest first. Opening it marks it read.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsGetAppleThread(string $conversationId, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsGetAppleThreadResponse
     {
@@ -1438,7 +1516,7 @@ final class AppleMessagesForBusinessResource
      *
      * Conversations customers started, newest first, with the last message and unread count.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListAppleThreads(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListAppleThreadsResponse
     {
@@ -1456,7 +1534,7 @@ final class AppleMessagesForBusinessResource
      *
      * Saves the organization's Apple Messages for Business id and the auto-reply sent when a customer starts a conversation (typically a booking link). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsPutApple(\Calendoro\Models\ChannelsPutAppleRequest|array $body, ?float $timeout = null): \Calendoro\Models\ChannelsAppleSettingsDto
     {
@@ -1468,11 +1546,31 @@ final class AppleMessagesForBusinessResource
      *
      * Sends a reply through the provider into a conversation the customer started; businesses can't write first. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsReplyApple(string $conversationId, \Calendoro\Models\ChannelsAppleReplyRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsAppleMessageDto
     {
         return $this->c->request('POST', '/v1/channels/apple/threads/{conversationId}', pathParams: ['conversationId' => $conversationId], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\ChannelsAppleMessageDto');
+    }
+
+}
+
+final class AppsResource
+{
+    public function __construct(private BaseClient $c)
+    {
+    }
+
+    /**
+     * Recent payloads of an event
+     *
+     * Returns up to `limit` (1 to 25) of the newest real payloads of one event in exactly the REST hook body shape, newest first, or one sample when there are none. Zapier and similar tools use it for sample data and polling.
+     *
+     * Needs a session, or an API key or OAuth token with the `webhooks:read` scope.
+     */
+    public function appsHookRecent(string $event, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AppsHookSamplesResponse
+    {
+        return $this->c->request('GET', '/v1/apps/hooks/recent/{event}', pathParams: ['event' => $event], query: ['limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\AppsHookSamplesResponse');
     }
 
 }
@@ -1536,7 +1634,7 @@ final class AppsAndIntegrationsResource
      *
      * Removes the caller's weather feed; calendars subscribed to it stop getting forecasts.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function appsDeleteWeather(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -1578,7 +1676,7 @@ final class AppsAndIntegrationsResource
      *
      * Returns the caller's place and the private calendar feed URL with the daily forecast for it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function appsGetWeather(?float $timeout = null): \Calendoro\Models\AppsWeatherDto
     {
@@ -1590,7 +1688,7 @@ final class AppsAndIntegrationsResource
      *
      * Finds GIFs to show on an event type's booking confirmation. Needs GIPHY_API_KEY on the server.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function appsGiphySearch(string $q, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AppsGiphySearchResponse
     {
@@ -1722,7 +1820,7 @@ final class AppsAndIntegrationsResource
      *
      * Sets the place and units of the caller's weather feed. The feed URL stays the same.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function appsPutWeather(\Calendoro\Models\AppsPutWeatherRequest|array $body, ?float $timeout = null): \Calendoro\Models\AppsWeatherDto
     {
@@ -1804,7 +1902,7 @@ final class AppsAndIntegrationsResource
     /**
      * Subscribe a REST hook
      *
-     * Subscribes a URL to a booking event, for Zapier-style tools.
+     * Subscribes a URL to any webhook catalog event, for Zapier-style tools. A 410 from the URL unsubscribes it.
      *
      * Needs a session, or an API key or OAuth token with the `webhooks:write` scope.
      */
@@ -1866,7 +1964,7 @@ final class AppsAndIntegrationsResource
      *
      * Searches places by name (Open-Meteo geocoding).
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function appsWeatherPlaces(string $q, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AppsWeatherPlacesResponse
     {
@@ -1884,7 +1982,7 @@ final class AppsAndIntegrationsResource
      *
      * Checks the texted code and saves the number.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function confirmSmsPhoneVerification(string $id, \Calendoro\Models\SmsConfirmVerificationRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SmsMyPhoneDto
     {
@@ -2016,7 +2114,7 @@ final class AppsAndIntegrationsResource
      *
      * Returns the signed-in user's verified number.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function getSmsMyPhone(?float $timeout = null): \Calendoro\Models\SmsMyPhoneDto
     {
@@ -2088,7 +2186,7 @@ final class AppsAndIntegrationsResource
      *
      * Texts a code to prove the signed-in user's number.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function startSmsPhoneVerification(\Calendoro\Models\SmsInboxPhoneParams|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SmsVerificationDto
     {
@@ -2120,7 +2218,7 @@ final class AssistantsResource
      *
      * Saves how an executive likes meetings booked, shown to their assistant when booking on their behalf. Either side of the link can edit it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function hostopsPutAssistantProfile(string $principalId, string $assistantId, \Calendoro\Models\HostopsPutAssistantProfileRequest|array $body, ?float $timeout = null): \Calendoro\Models\HostopsAssistantDto
     {
@@ -2508,7 +2606,7 @@ final class AvailabilityResource
      *
      * Lets one person act on another person's calendar, for example to book on their behalf.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function hostopsAddAssistant(\Calendoro\Models\HostopsAddAssistantRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\HostopsAssistantDto
     {
@@ -2520,7 +2618,7 @@ final class AvailabilityResource
      *
      * Blocks a period for a host and can forward their bookings to a colleague. Sends the out_of_office.created webhook event.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
      */
     public function hostopsCreateOutOfOffice(\Calendoro\Models\HostopsOutOfOfficeRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\HostopsOutOfOfficeSavedDto
     {
@@ -2532,7 +2630,7 @@ final class AvailabilityResource
      *
      * Removes an out-of-office period and reopens those times. Sends out_of_office.deleted.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
      */
     public function hostopsDeleteOutOfOffice(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -2544,7 +2642,7 @@ final class AvailabilityResource
      *
      * Lists who may book and manage meetings on behalf of whom.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function hostopsListAssistants(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\HostopsListAssistantsResponse
     {
@@ -2580,7 +2678,7 @@ final class AvailabilityResource
      *
      * Ends an assistant's right to act for this person.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function hostopsRemoveAssistant(string $principalId, string $assistantId, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -2604,7 +2702,7 @@ final class AvailabilityResource
      *
      * Changes the dates or forwarding of an out-of-office period. Sends out_of_office.updated.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
      */
     public function hostopsUpdateOutOfOffice(string $id, \Calendoro\Models\HostopsOutOfOfficeRequest|array $body, ?float $timeout = null): \Calendoro\Models\HostopsOutOfOfficeSavedDto
     {
@@ -2658,7 +2756,7 @@ final class AvailabilityResource
      *
      * From startDate to endDate (inclusive) the caller's weekly hours and date overrides are read in timeZone instead of the schedule's own. Overlapping trips are refused.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function schedulingCreateTravel(\Calendoro\Models\SchedulingTravelRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SchedulingTravelDto
     {
@@ -2670,7 +2768,7 @@ final class AvailabilityResource
      *
      * Deletes a trip; those dates follow the schedule's own time zone again.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function schedulingDeleteTravel(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -2682,7 +2780,7 @@ final class AvailabilityResource
      *
      * Lists the caller's trips: dates when their working hours follow another time zone.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function schedulingListTravel(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\SchedulingListTravelResponse
     {
@@ -2720,7 +2818,7 @@ final class AvailabilityRulesResource
      *
      * Returns the caller's book-over title rules, time-block title, break after meetings, #nosync tag, reminders and colour for created events, offered-time holds and weekly stats setting.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncGetAvailPrefs(?float $timeout = null): \Calendoro\Models\CalsyncAvailPrefsDto
     {
@@ -2732,7 +2830,7 @@ final class AvailabilityRulesResource
      *
      * Returns the caller's bookings, habit and task blocks, focus time and calendar events for one week. Habit and task blocks in the future are movable.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncGetPlanner(?string $weekStart = null, ?float $timeout = null): \Calendoro\Models\CalsyncPlannerDto
     {
@@ -2744,7 +2842,7 @@ final class AvailabilityRulesResource
      *
      * Returns the organization's meeting rules: longest meeting, video link required, earliest and latest times, no weekends.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncGetQualityRules(?float $timeout = null): \Calendoro\Models\CalsyncQualityRulesDto
     {
@@ -2756,7 +2854,7 @@ final class AvailabilityRulesResource
      *
      * Returns minutes in bookings, other calendar meetings, focus time and habits for one week; with team=true, every member's totals (needs analytics access).
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncGetStats(?string $weekStart = null, ?string $team = null, ?float $timeout = null): \Calendoro\Models\CalsyncStatsDto
     {
@@ -2768,7 +2866,7 @@ final class AvailabilityRulesResource
      *
      * Lists problems in the caller's next 7 days of bookings and calendar events: conflicts, missing video links, pending confirmations and broken organization rules.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncListQualityChecks(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalsyncListQualityChecksResponse
     {
@@ -2786,7 +2884,7 @@ final class AvailabilityRulesResource
      *
      * Moves one future habit or task block to a new start, keeping its length, and moves its calendar event with it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function calsyncPlannerMove(\Calendoro\Models\CalsyncPlannerMoveRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -2798,7 +2896,7 @@ final class AvailabilityRulesResource
      *
      * Changes any of the caller's availability rules. Title rules and time blocks read event titles from push-synced Google and Microsoft calendars; the rest apply to every calendar.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncPutAvailPrefs(\Calendoro\Models\CalsyncPutAvailPrefsRequest|array $body, ?float $timeout = null): \Calendoro\Models\CalsyncAvailPrefsDto
     {
@@ -2810,7 +2908,7 @@ final class AvailabilityRulesResource
      *
      * Sets the organization's meeting rules. Needs organization admin rights.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncPutQualityRules(\Calendoro\Models\CalsyncQualityRulesDto2|array $body, ?float $timeout = null): \Calendoro\Models\CalsyncQualityRulesDto
     {
@@ -2866,7 +2964,7 @@ final class BillingResource
      *
      * Returns the organization's plan, seats, usage and renewal date.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function billingGetOverview(?float $timeout = null): \Calendoro\Models\BillingOverviewDto
     {
@@ -2878,7 +2976,7 @@ final class BillingResource
      *
      * Lists invoices for the organization's own Calendoro subscription.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function billingListInvoices(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\BillingListInvoicesResponse
     {
@@ -3182,15 +3280,15 @@ final class BookingsResource
      *
      * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
-    public function listBookings(?string $status = null, ?string $from = null, ?string $to = null, ?string $cursor = null, ?int $limit = null, ?string $order = null, ?string $eventTypeId = null, ?string $q = null, ?float $timeout = null): \Calendoro\Models\ListBookingsResponse
+    public function listBookings(?string $status = null, ?string $from = null, ?string $to = null, ?string $cursor = null, ?int $limit = null, ?string $order = null, ?string $eventTypeId = null, ?string $q = null, ?string $externalId = null, ?array $metadata = null, ?float $timeout = null): \Calendoro\Models\ListBookingsResponse
     {
-        return $this->c->request('GET', '/v1/bookings', pathParams: [], query: ['status' => $status, 'from' => $from, 'to' => $to, 'cursor' => $cursor, 'limit' => $limit, 'order' => $order, 'eventTypeId' => $eventTypeId, 'q' => $q], timeout: $timeout, type: 'Calendoro\\Models\\ListBookingsResponse');
+        return $this->c->request('GET', '/v1/bookings', pathParams: [], query: ['status' => $status, 'from' => $from, 'to' => $to, 'cursor' => $cursor, 'limit' => $limit, 'order' => $order, 'eventTypeId' => $eventTypeId, 'q' => $q, 'externalId' => $externalId, 'metadata' => $metadata], timeout: $timeout, type: 'Calendoro\\Models\\ListBookingsResponse');
     }
 
     /** Yields every item of listBookings, fetching pages as needed. */
-    public function listBookingsIter(?string $status = null, ?string $from = null, ?string $to = null, ?string $cursor = null, ?int $limit = null, ?string $order = null, ?string $eventTypeId = null, ?string $q = null, ?float $timeout = null): \Generator
+    public function listBookingsIter(?string $status = null, ?string $from = null, ?string $to = null, ?string $cursor = null, ?int $limit = null, ?string $order = null, ?string $eventTypeId = null, ?string $q = null, ?string $externalId = null, ?array $metadata = null, ?float $timeout = null): \Generator
     {
-        return $this->c->paginate('GET', '/v1/bookings', pathParams: [], query: ['status' => $status, 'from' => $from, 'to' => $to, 'cursor' => $cursor, 'limit' => $limit, 'order' => $order, 'eventTypeId' => $eventTypeId, 'q' => $q], timeout: $timeout, type: 'Calendoro\\Models\\BookingDto');
+        return $this->c->paginate('GET', '/v1/bookings', pathParams: [], query: ['status' => $status, 'from' => $from, 'to' => $to, 'cursor' => $cursor, 'limit' => $limit, 'order' => $order, 'eventTypeId' => $eventTypeId, 'q' => $q, 'externalId' => $externalId, 'metadata' => $metadata], timeout: $timeout, type: 'Calendoro\\Models\\BookingDto');
     }
 
     /**
@@ -3258,7 +3356,7 @@ final class BookingsResource
      *
      * Saves the current bookings-list filters under a name, for the caller only.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function schedulingCreateFilterView(\Calendoro\Models\SchedulingFilterViewRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SchedulingFilterViewDto
     {
@@ -3270,7 +3368,7 @@ final class BookingsResource
      *
      * Removes one of the caller's saved bookings-list views.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function schedulingDeleteFilterView(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3312,7 +3410,7 @@ final class BookingsResource
      *
      * Lists the caller's saved bookings-list filters (tab, event type and search text).
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function schedulingListFilterViews(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\SchedulingListFilterViewsResponse
     {
@@ -3380,7 +3478,7 @@ final class CalendarDefenseResource
      *
      * Returns the caller's no-meeting days, travel time, Slack status setting and email language.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function parityGetDefense(?float $timeout = null): \Calendoro\Models\ParityDefenseDto
     {
@@ -3392,7 +3490,7 @@ final class CalendarDefenseResource
      *
      * Returns the invites Calendoro declined for the caller, and why.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function parityListDeclinedInvites(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListDeclinedInvitesResponse
     {
@@ -3410,7 +3508,7 @@ final class CalendarDefenseResource
      *
      * Lists meetings in the next week that have no video link yet or still wait for the caller's confirmation.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function parityListMeetingChecks(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListMeetingChecksResponse
     {
@@ -3428,7 +3526,7 @@ final class CalendarDefenseResource
      *
      * Returns meetings the caller organizes that sit on protected time, with a suggested new time inside their working hours. Nothing moves on its own.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function parityListMovableMeetings(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListMovableMeetingsResponse
     {
@@ -3446,7 +3544,7 @@ final class CalendarDefenseResource
      *
      * Moves one meeting on the caller's calendar, or with series set its whole recurring series by the same amount on the same day. Works on Google, Microsoft, CalDAV/iCloud (servers with implicit scheduling tell attendees) and Exchange. The calendar provider tells the attendees.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityMoveMeeting(\Calendoro\Models\ParityMoveMeetingRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3458,11 +3556,73 @@ final class CalendarDefenseResource
      *
      * Sets the caller's no-meeting days and travel time, which limit offered slots at once, plus Slack status and email language.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function parityPutDefense(\Calendoro\Models\ParityPutDefenseRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityDefenseDto
     {
         return $this->c->request('PUT', '/v1/parity/defense', pathParams: [], query: [], timeout: $timeout, body: $body, type: 'Calendoro\\Models\\ParityDefenseDto');
+    }
+
+}
+
+final class CalendarFeedsResource
+{
+    public function __construct(private BaseClient $c)
+    {
+    }
+
+    /**
+     * Create a calendar feed
+     *
+     * Creates a secret .ics URL that calendar apps can subscribe to, covering your bookings, the organization's or chosen event types, from pastDays back to futureDays ahead. The URL is returned once.
+     *
+     * Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+     */
+    public function calendarFeedsCreate(\Calendoro\Models\CalendarFeedCreateRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalendarFeedDto
+    {
+        return $this->c->request('POST', '/v1/calendar-feeds', pathParams: [], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\CalendarFeedDto');
+    }
+
+    /**
+     * Delete a calendar feed
+     *
+     * Deletes the feed; its URL answers 404 from then on.
+     *
+     * Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+     */
+    public function calendarFeedsDelete(string $id, ?float $timeout = null): \Calendoro\Models\Ok
+    {
+        return $this->c->request('DELETE', '/v1/calendar-feeds/{id}', pathParams: ['id' => $id], query: [], timeout: $timeout, type: 'Calendoro\\Models\\Ok');
+    }
+
+    /**
+     * List calendar feeds
+     *
+     * Lists the organization's subscribe-by-URL calendar feeds with their scope, window and when each was last fetched. The feed URLs themselves are shown only when created or rotated.
+     *
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
+     */
+    public function calendarFeedsList(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalendarFeedsListResponse
+    {
+        return $this->c->request('GET', '/v1/calendar-feeds', pathParams: [], query: ['cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\CalendarFeedsListResponse');
+    }
+
+    /** Yields every item of calendarFeedsList, fetching pages as needed. */
+    public function calendarFeedsListIter(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
+    {
+        return $this->c->paginate('GET', '/v1/calendar-feeds', pathParams: [], query: ['cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\CalendarFeedDto');
+    }
+
+    /**
+     * Rotate a calendar feed URL
+     *
+     * Issues a new secret URL for the feed. The old URL stops working immediately, so subscribers must re-subscribe.
+     *
+     * Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+     */
+    public function calendarFeedsRotate(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalendarFeedDto
+    {
+        return $this->c->request('POST', '/v1/calendar-feeds/{id}/rotate', pathParams: ['id' => $id], query: [], timeout: $timeout, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\CalendarFeedDto');
     }
 
 }
@@ -3490,7 +3650,7 @@ final class CalendarsResource
      *
      * Connects a CalDAV server with its URL and credentials. The credential is stored encrypted and never returned.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectConnectCaldav(\Calendoro\Models\CalconnectConnectCaldavRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalendarConnectionDto
     {
@@ -3502,7 +3662,7 @@ final class CalendarsResource
      *
      * Connects an on-premises Exchange mailbox through Exchange Web Services.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectConnectEws(\Calendoro\Models\CalconnectConnectCaldavRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalendarConnectionDto
     {
@@ -3514,7 +3674,7 @@ final class CalendarsResource
      *
      * Connects iCloud with an Apple ID and an app-specific password, which is never returned.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectConnectIcloud(\Calendoro\Models\CalconnectConnectIcloudRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalendarConnectionDto
     {
@@ -3526,7 +3686,7 @@ final class CalendarsResource
      *
      * Adds a read-only ICS URL whose events block availability. Bookings cannot be written to it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectConnectIcs(\Calendoro\Models\CalconnectConnectIcsRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalendarConnectionDto
     {
@@ -3538,7 +3698,7 @@ final class CalendarsResource
      *
      * Adds a rule that decides whether matching calendar events block availability.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectCreateBlockRule(\Calendoro\Models\CalconnectCreateBlockRuleRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalconnectBlockRuleDto
     {
@@ -3550,7 +3710,7 @@ final class CalendarsResource
      *
      * Removes a block rule; matching events go back to the default busy handling.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectDeleteBlockRule(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3562,7 +3722,7 @@ final class CalendarsResource
      *
      * Removes a delegation and the access it granted to members' calendars.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectDeleteDelegation(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3574,7 +3734,7 @@ final class CalendarsResource
      *
      * Reports how recent fetches of an ICS subscription went, to diagnose a feed that stopped blocking times.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectIcsReport(string $id, ?float $timeout = null): \Calendoro\Models\CalconnectIcsReportDto
     {
@@ -3586,7 +3746,7 @@ final class CalendarsResource
      *
      * Lists rules that decide which calendar events count as busy.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectListBlockRules(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalconnectListBlockRulesResponse
     {
@@ -3604,7 +3764,7 @@ final class CalendarsResource
      *
      * Lists organization-level calendar delegations from Google Workspace or Microsoft 365.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectListDelegations(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalconnectListDelegationsResponse
     {
@@ -3622,7 +3782,7 @@ final class CalendarsResource
      *
      * Stores delegation credentials so members' calendars connect without each of them approving it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectSaveDelegation(mixed $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalconnectDelegationDto
     {
@@ -3634,7 +3794,7 @@ final class CalendarsResource
      *
      * Connects calendars for members covered by this delegation now rather than waiting.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectSyncDelegation(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3646,7 +3806,7 @@ final class CalendarsResource
      *
      * Returns how outside calendar changes are applied to bookings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calsyncGetSettings(?float $timeout = null): \Calendoro\Models\CalsyncSettingsDto
     {
@@ -3658,7 +3818,7 @@ final class CalendarsResource
      *
      * Shows the state of two-way sync for each of the caller's calendars, including recent failures.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calsyncGetStatus(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalsyncStatusResponse
     {
@@ -3670,7 +3830,7 @@ final class CalendarsResource
      *
      * Changes how outside calendar changes are applied to bookings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calsyncUpdateSettings(\Calendoro\Models\CalsyncSettingsDto2|array $body, ?float $timeout = null): \Calendoro\Models\CalsyncSettingsDto
     {
@@ -3736,7 +3896,7 @@ final class CalendarsResource
      *
      * Returns GoTo's consent URL. Refused when the server has no GOTO_CLIENT_ID/SECRET.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoAuthorizeGoto(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -3748,7 +3908,7 @@ final class CalendarsResource
      *
      * Returns Zoom's consent URL for a person to open in a browser.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoAuthorizeZoom(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -3760,7 +3920,7 @@ final class CalendarsResource
      *
      * Exchanges GoTo's code and state for the caller's GoTo Webinar connection.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoCompleteGoto(\Calendoro\Models\AppsSlackCompleteRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\VideoWebinarConnectionDto
     {
@@ -3772,7 +3932,7 @@ final class CalendarsResource
      *
      * Exchanges Zoom's code and state for a connection, so Zoom bookings get meeting links. Sends integration.connected.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoCompleteZoomAuthorization(\Calendoro\Models\AppsSlackCompleteRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\VideoConnectionDto
     {
@@ -3784,7 +3944,7 @@ final class CalendarsResource
      *
      * Removes a video connection; new bookings stop receiving links from it. Sends integration.disconnected.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoDeleteConnection(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3796,7 +3956,7 @@ final class CalendarsResource
      *
      * Removes the caller's GoTo Webinar connection. Registrants already added stay registered.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoDeleteGoto(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3808,7 +3968,7 @@ final class CalendarsResource
      *
      * Removes the app and the member connections made from it. Meetings already created stay in Zoom. Needs integrations:manage.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoDeleteZoomOrg(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -3820,7 +3980,7 @@ final class CalendarsResource
      *
      * Returns the caller's GoTo Webinar connection, whether GoTo is available on this server, and whether they have a Zoom connection for Zoom webinars.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function videoGetWebinarAccounts(?float $timeout = null): \Calendoro\Models\VideoWebinarAccountsDto
     {
@@ -3832,7 +3992,7 @@ final class CalendarsResource
      *
      * Returns the Zoom webinar or GoTo webinar this event type's bookings register their invitee on, if any.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function videoGetWebinarSettings(string $id, ?float $timeout = null): \Calendoro\Models\VideoWebinarSettingsDto
     {
@@ -3844,7 +4004,7 @@ final class CalendarsResource
      *
      * Returns the Zoom Server-to-Server OAuth app the organization manages Zoom with, without its secret, and how many members it covers. Needs integrations:manage.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function videoGetZoomOrg(?float $timeout = null): \Calendoro\Models\VideoZoomOrgDto
     {
@@ -3856,7 +4016,7 @@ final class CalendarsResource
      *
      * Returns the waiting room, join-before-host, mute-on-entry and passcode settings used for this event type's Zoom meetings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function videoGetZoomSettings(string $id, ?float $timeout = null): \Calendoro\Models\VideoZoomSettingsDto
     {
@@ -3868,7 +4028,7 @@ final class CalendarsResource
      *
      * Lists the caller's connected video accounts, such as Zoom.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function videoListConnections(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\VideoListConnectionsResponse
     {
@@ -3922,7 +4082,7 @@ final class CalendarsResource
      *
      * Returns everyone who entered the booking's room, in join order, with the name and email each guest gave, when they were let in and when they left. Kept 90 days.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function videoMeetGuestLog(string $id, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\VideoMeetGuestLogResponse
     {
@@ -3976,7 +4136,7 @@ final class CalendarsResource
      *
      * Lists guests waiting to be let into your Calendoro Meet rooms right now, longest wait first, and how long admitted guests waited over the last 24 hours. With bookings:manage_all, covers every host.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function videoMeetQueue(?float $timeout = null): \Calendoro\Models\VideoMeetQueueDto
     {
@@ -3988,7 +4148,7 @@ final class CalendarsResource
      *
      * Returns a short-lived URL for a Calendoro Meet recording, for someone who can see that booking's recordings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `recordings:read` scope.
      */
     public function videoMeetRecordingMedia(string $id, ?float $timeout = null): \Calendoro\Models\VideoMeetRecordingMediaResponse
     {
@@ -4036,7 +4196,7 @@ final class CalendarsResource
      *
      * Bookings of this event type add the invitee as a registrant of the webinar, and a cancel removes them. Zoom needs the host's Zoom connection; GoTo needs the host's GoTo Webinar connection. Both null turns it off.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function videoPutWebinarSettings(string $id, \Calendoro\Models\VideoWebinarSettingsDto2|array $body, ?float $timeout = null): \Calendoro\Models\VideoWebinarSettingsDto
     {
@@ -4048,7 +4208,7 @@ final class CalendarsResource
      *
      * Checks and stores a Zoom Server-to-Server OAuth app (account id, client id and secret). Members without their own Zoom then get Zoom meetings created for their email on that account. Needs integrations:manage.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function videoPutZoomOrg(\Calendoro\Models\VideoPutZoomOrgRequest|array $body, ?float $timeout = null): \Calendoro\Models\VideoZoomOrgDto
     {
@@ -4060,7 +4220,7 @@ final class CalendarsResource
      *
      * Sets the Zoom meeting settings for this event type. They apply to Zoom meetings created or updated from now on; a passcode is only added to new meetings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function videoPutZoomSettings(string $id, \Calendoro\Models\VideoZoomSettingsDto2|array $body, ?float $timeout = null): \Calendoro\Models\VideoZoomSettingsDto
     {
@@ -4178,7 +4338,7 @@ final class ChannelsResource
      *
      * Claims a number in the organization's own Twilio account and points its calls at the agent. Fails if that account doesn't own it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsAddPhoneNumber(\Calendoro\Models\ChannelsAddPhoneNumberRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsPhoneNumberDto
     {
@@ -4226,7 +4386,7 @@ final class ChannelsResource
      *
      * Takes a waiting lead and tells them someone is on it. Only one rep can win a claim.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsClaimHandoff(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsQueueItemDto
     {
@@ -4262,7 +4422,7 @@ final class ChannelsResource
      *
      * Adds a banner, offer or scripted bot shown to visitors matching its audience (page, referrer, campaign, returning). Text may use {utm_campaign}, {utm_source} and {company}.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsCreateExperience(\Calendoro\Models\ChannelsCreateExperienceRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsExperienceDto
     {
@@ -4274,7 +4434,7 @@ final class ChannelsResource
      *
      * Adds a source (an FAQ or product page) or a guideline (tone, what not to say). Sources matching a visitor's question and every guideline go into the AI's context.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsCreateKnowledge(\Calendoro\Models\ChannelsCreateKnowledgeRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsKnowledgeDto
     {
@@ -4286,7 +4446,7 @@ final class ChannelsResource
      *
      * Removes an experience.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsDeleteExperience(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4298,7 +4458,7 @@ final class ChannelsResource
      *
      * Removes a source or guideline.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsDeleteKnowledge(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4310,7 +4470,7 @@ final class ChannelsResource
      *
      * Removes the LINE bot and every client's LINE subscription.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsDeleteLine(?float $timeout = null): \Calendoro\Models\ChannelsLineDto
     {
@@ -4322,7 +4482,7 @@ final class ChannelsResource
      *
      * Stops the agent answering a number. The number stays in the Twilio account.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsDeletePhoneNumber(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4334,7 +4494,7 @@ final class ChannelsResource
      *
      * Returns what enrichment found about a booking's invitee and the first-party visitor signals that came with it, for someone who can manage that booking.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function channelsGetBookingContext(string $id, ?float $timeout = null): \Calendoro\Models\ChannelsBookingContextDto
     {
@@ -4370,7 +4530,7 @@ final class ChannelsResource
      *
      * Returns the live chat and instant phone connect settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsGetEngagement(?float $timeout = null): \Calendoro\Models\ChannelsEngagementDto
     {
@@ -4400,7 +4560,7 @@ final class ChannelsResource
      *
      * Says whether the organization has a LINE bot, and the webhook URL to set in the LINE Developers console.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsGetLine(?float $timeout = null): \Calendoro\Models\ChannelsLineDto
     {
@@ -4424,7 +4584,7 @@ final class ChannelsResource
      *
      * Returns the phone, chat, enrichment and notetaker settings. Stored secrets are never returned, only whether one is set.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsGetSettings(?float $timeout = null): \Calendoro\Models\ChannelsSettingsDto
     {
@@ -4436,7 +4596,7 @@ final class ChannelsResource
      *
      * Lists recent calls with transcripts. Hosts see their own numbers; managers see all. Only the caller's last four digits are kept.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListCalls(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListCallsResponse
     {
@@ -4454,7 +4614,7 @@ final class ChannelsResource
      *
      * Lists recent chat widget conversations with transcripts.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListChatSessions(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListChatSessionsResponse
     {
@@ -4472,7 +4632,7 @@ final class ChannelsResource
      *
      * Lists the website experiences shown by the embed.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListExperiences(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListExperiencesResponse
     {
@@ -4490,7 +4650,7 @@ final class ChannelsResource
      *
      * Lists leads waiting for a rep on the caller's teams, plus those the caller claimed. Oldest first.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListHandoffQueue(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListHandoffQueueResponse
     {
@@ -4508,7 +4668,7 @@ final class ChannelsResource
      *
      * Lists the sources and guidelines the chat AI answers from.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListKnowledge(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListKnowledgeResponse
     {
@@ -4526,7 +4686,7 @@ final class ChannelsResource
      *
      * Lists the caller's event types with their notetaker bot and auto-record settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListNotetakerEvents(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListNotetakerEventsResponse
     {
@@ -4544,7 +4704,7 @@ final class ChannelsResource
      *
      * Recent instant calls to leads who left a phone number: who was rung and whether they connected. Only the lead's last four digits are shown.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListPhoneConnects(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListPhoneConnectsResponse
     {
@@ -4562,7 +4722,7 @@ final class ChannelsResource
      *
      * Lists the numbers answered by the AI booking agent.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsListPhoneNumbers(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ChannelsListPhoneNumbersResponse
     {
@@ -4580,7 +4740,7 @@ final class ChannelsResource
      *
      * Takes a chat offered to the caller. Too late (it moved to a teammate) is a conflict.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsLiveAccept(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsLiveSessionDto
     {
@@ -4592,7 +4752,7 @@ final class ChannelsResource
      *
      * Ends the chat for both sides.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsLiveClose(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsLiveSessionDto
     {
@@ -4604,7 +4764,7 @@ final class ChannelsResource
      *
      * The caller's live chats, plus every open chat for managers. Polling it keeps the caller online for new chats.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function channelsLiveInbox(?float $timeout = null): \Calendoro\Models\ChannelsLiveInboxDto
     {
@@ -4616,7 +4776,7 @@ final class ChannelsResource
      *
      * A manager takes over any open chat: the AI stops and the manager talks to the visitor.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsLiveJoin(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsLiveSessionDto
     {
@@ -4640,7 +4800,7 @@ final class ChannelsResource
      *
      * Sends the rep's message to the visitor.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsLiveSend(string $id, \Calendoro\Models\ChannelsLiveSendRequest3|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsLiveSessionDto
     {
@@ -4652,7 +4812,7 @@ final class ChannelsResource
      *
      * Says whether the caller takes live chats while their inbox is open.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsLiveSetAvailability(\Calendoro\Models\ChannelsLiveSetAvailabilityRequest|array $body, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4664,7 +4824,7 @@ final class ChannelsResource
      *
      * Posts the rep's instant meeting link in the chat.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsLiveVideo(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ChannelsLiveSessionDto
     {
@@ -4700,7 +4860,7 @@ final class ChannelsResource
      *
      * Turns live chat (with the team that takes chats and seconds to accept) and instant phone connect (team, number to call from, routing forms) on or off. Fields left out keep their value.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsPutEngagement(\Calendoro\Models\ChannelsPutEngagementRequest|array $body, ?float $timeout = null): \Calendoro\Models\ChannelsEngagementDto
     {
@@ -4712,7 +4872,7 @@ final class ChannelsResource
      *
      * Saves the LINE channel access token and secret after checking them with LINE. Clients can then get booking notices on LINE.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsPutLine(\Calendoro\Models\ChannelsPutLineRequest|array $body, ?float $timeout = null): \Calendoro\Models\ChannelsLineDto
     {
@@ -4724,7 +4884,7 @@ final class ChannelsResource
      *
      * Turns the bot or Zoom auto-record on for an event type. Requires recording consent to be on, or the every-participant rule for groups.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsPutNotetakerEvent(string $id, \Calendoro\Models\ChannelsPutNotetakerEventRequest|array $body, ?float $timeout = null): \Calendoro\Models\ChannelsNotetakerEventDto
     {
@@ -4736,7 +4896,7 @@ final class ChannelsResource
      *
      * Changes those settings. A monthly AI turn cap above the plan's maximum is saved as that maximum. Switching on phone, enrichment or the notetaker needs an admin to accept that the legal review is their organization's.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsPutSettings(\Calendoro\Models\ChannelsPutSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\ChannelsSettingsDto
     {
@@ -4772,7 +4932,7 @@ final class ChannelsResource
      *
      * "agent" answers with the AI; "forward" rings a person and texts a booking link to callers nobody answered.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsSetPhoneNumberMode(string $id, \Calendoro\Models\ChannelsPhoneNumberModeRequest|array $body, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4844,7 +5004,7 @@ final class ChannelsResource
      *
      * Changes an experience. A bot's script is checked: every step it goes to must exist, and a routing form end must have each answer's field.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function channelsUpdateExperience(string $id, \Calendoro\Models\ChannelsUpdateExperienceRequest|array $body, ?float $timeout = null): \Calendoro\Models\ChannelsExperienceDto
     {
@@ -4864,7 +5024,7 @@ final class ClassOperationsResource
      *
      * Returns the spots people can pick in a class. Empty means pick-a-spot is off.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `services:read` scope.
      */
     public function parityGetClassLayout(string $id, ?float $timeout = null): \Calendoro\Models\ParityClassLayoutDto
     {
@@ -4876,7 +5036,7 @@ final class ClassOperationsResource
      *
      * Lists who is booked on a class session, with check-in and spot, for the front desk.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `services:read` scope.
      */
     public function parityGetRoster(string $id, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityGetRosterResponse
     {
@@ -4918,7 +5078,7 @@ final class ClassOperationsResource
      *
      * Sets the labelled spots people can pick in a class. An empty list turns pick-a-spot off.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `services:write` scope.
      */
     public function parityPutClassLayout(string $id, \Calendoro\Models\ParityPutClassLayoutRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityClassLayoutDto
     {
@@ -4930,7 +5090,7 @@ final class ClassOperationsResource
      *
      * Marks a person on a booking as arrived, or takes the mark back.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function paritySetCheckIn(string $id, \Calendoro\Models\ParityCheckInRequest|array $body, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4950,7 +5110,7 @@ final class ClientRecordsResource
      *
      * Removes a client file for good.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityDeleteClientFile(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -4962,7 +5122,7 @@ final class ClientRecordsResource
      *
      * Returns a client file's content as base64. The read is written to the audit log. For big files use parityGetClientFileLink.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function parityGetClientFile(string $id, ?float $timeout = null): \Calendoro\Models\ParityFileContentDto
     {
@@ -4974,7 +5134,7 @@ final class ClientRecordsResource
      *
      * Returns a link that downloads the file as an attachment for the next 5 minutes. The read is written to the audit log.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function parityGetClientFileLink(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityFileLinkDto
     {
@@ -4986,7 +5146,7 @@ final class ClientRecordsResource
      *
      * Lists files kept for a client. Hosts see clients they have bookings with; others need bookings:manage_all.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function parityListClientFiles(string $email, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListClientFilesResponse
     {
@@ -5004,7 +5164,7 @@ final class ClientRecordsResource
      *
      * Lists a client's clinical notes, decrypted. The read is written to the audit log.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function parityListSoapNotes(string $email, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListSoapNotesResponse
     {
@@ -5022,7 +5182,7 @@ final class ClientRecordsResource
      *
      * Creates or changes the clinical note of a booking the caller manages. A signed note can't change.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function paritySaveSoapNote(\Calendoro\Models\ParitySaveSoapRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParitySoapNoteDto
     {
@@ -5034,7 +5194,7 @@ final class ClientRecordsResource
      *
      * Makes a clinical note final.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function paritySignSoapNote(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParitySoapNoteDto
     {
@@ -5058,7 +5218,7 @@ final class ClientRecordsResource
      *
      * Returns a URL valid for 15 minutes. PUT the file's bytes there with the given headers; the answer is the stored file. Files are encrypted at rest, up to PARITY_MAX_UPLOAD_BYTES.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityStartClientFileUpload(\Calendoro\Models\ParityStartClientFileUploadRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityUploadTicketDto
     {
@@ -5070,7 +5230,7 @@ final class ClientRecordsResource
      *
      * Stores a small file for a client from base64, encrypted at rest. The size limit is in PARITY_MAX_FILE_BYTES; bigger files use parityStartClientFileUpload.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityUploadClientFile(\Calendoro\Models\ParityUploadFileRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityClientFileDto
     {
@@ -5114,7 +5274,7 @@ final class CommerceResource
      *
      * Charges an invoice to the customer's saved card. Moves real money, so API keys cannot call it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `payments:write` scope.
      */
     public function commerceChargeInvoiceCard(string $id, \Calendoro\Models\CommerceChargeCardRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CommerceInvoiceDto
     {
@@ -5126,7 +5286,7 @@ final class CommerceResource
      *
      * Stores PayPal credentials and the webhook id PayPal shows.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `payments:write` scope.
      */
     public function commerceConnectPaypal(\Calendoro\Models\CommercePaypalConnectRequest|array $body, ?float $timeout = null): \Calendoro\Models\CommercePaypalStatusDto
     {
@@ -5282,7 +5442,7 @@ final class CommerceResource
      *
      * Stops taking PayPal payments.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `payments:write` scope.
      */
     public function commerceDisconnectPaypal(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -6100,7 +6260,7 @@ final class ConnectionsResource
      *
      * Removes a system and its stored credentials.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityDeleteConnector(string $kind, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -6112,7 +6272,7 @@ final class ConnectionsResource
      *
      * Says whether USD PayPal checkouts open Venmo.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `payments:read` scope.
      */
     public function parityGetVenmo(?float $timeout = null): \Calendoro\Models\ParityVenmoDto
     {
@@ -6124,7 +6284,7 @@ final class ConnectionsResource
      *
      * Returns the caller's Vital user id and sleep threshold, and where the organization points Vital's webhook.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function parityGetVital(?float $timeout = null): \Calendoro\Models\ParityVitalSettingsDto
     {
@@ -6136,7 +6296,7 @@ final class ConnectionsResource
      *
      * Lists connected marketing, sales, HR and Square accounts with their last sync. Credentials are never returned.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function parityListConnectors(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListConnectorsResponse
     {
@@ -6154,7 +6314,7 @@ final class ConnectionsResource
      *
      * Stores a system's credentials encrypted.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityPutConnector(\Calendoro\Models\ParityPutConnectorRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityConnectorDto
     {
@@ -6166,7 +6326,7 @@ final class ConnectionsResource
      *
      * Turns Venmo on or off for USD PayPal checkouts.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `payments:write` scope.
      */
     public function parityPutVenmo(\Calendoro\Models\ParityVenmoDto2|array $body, ?float $timeout = null): \Calendoro\Models\ParityVenmoDto
     {
@@ -6178,7 +6338,7 @@ final class ConnectionsResource
      *
      * Links the caller's Vital user id. A night under the threshold asks that day's invitees to pick a new time, once per day. A null id unlinks.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityPutVital(\Calendoro\Models\ParityPutVitalSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityVitalSettingsDto
     {
@@ -6190,7 +6350,7 @@ final class ConnectionsResource
      *
      * Reads time off and people from an HR system and returns what it found.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function paritySyncConnector(string $kind, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityConnectorDto
     {
@@ -6210,7 +6370,7 @@ final class ContactListsResource
      *
      * Creates an empty named contact list.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityCreateContactList(\Calendoro\Models\ParityCreateContactListRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityContactListDto
     {
@@ -6222,7 +6382,7 @@ final class ContactListsResource
      *
      * Emails the caller at the chosen time to get back to someone.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityCreateReminder(\Calendoro\Models\ParityCreateReminderRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityContactReminderDto
     {
@@ -6234,7 +6394,7 @@ final class ContactListsResource
      *
      * Removes a contact list; the contacts themselves stay.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityDeleteContactList(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -6246,7 +6406,7 @@ final class ContactListsResource
      *
      * Cancels one of the caller's contact reminders.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function parityDeleteReminder(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -6258,7 +6418,7 @@ final class ContactListsResource
      *
      * Lists the organization's named contact lists with their addresses.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function parityListContactLists(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListContactListsResponse
     {
@@ -6276,7 +6436,7 @@ final class ContactListsResource
      *
      * Lists the caller's reminders to get back to someone.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function parityListReminders(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListRemindersResponse
     {
@@ -6294,7 +6454,7 @@ final class ContactListsResource
      *
      * Replaces the addresses on a contact list.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function paritySetListMembers(string $id, \Calendoro\Models\ParitySetListMembersRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityContactListDto
     {
@@ -6356,7 +6516,7 @@ final class ContactsResource
      *
      * Adds a rule that runs on every new booking, or only on one event type. Needs org:manage.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function contactsCreateAutomation(\Calendoro\Models\ContactsAutomationRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ContactsAutomationDto
     {
@@ -6392,7 +6552,7 @@ final class ContactsResource
      *
      * Creates a contact list whose members are the contacts matching the criteria, recomputed on every read.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function contactsCreateSmartList(\Calendoro\Models\ContactsSmartListRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityContactListDto
     {
@@ -6404,7 +6564,7 @@ final class ContactsResource
      *
      * Saves the current contact filters and sort under a name, optionally shared.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function contactsCreateView(\Calendoro\Models\ContactsViewRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ContactsViewDto
     {
@@ -6428,7 +6588,7 @@ final class ContactsResource
      *
      * Removes a contact automation.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function contactsDeleteAutomation(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -6464,7 +6624,7 @@ final class ContactsResource
      *
      * Removes one of the caller's saved views.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function contactsDeleteView(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -6500,7 +6660,7 @@ final class ContactsResource
      *
      * Suggests stage updates, check-ins for idle opportunities and booking links for new leads. Nothing changes until the caller acts.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function contactsFocus(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ContactsFocusResponse
     {
@@ -6530,7 +6690,7 @@ final class ContactsResource
      *
      * Returns everything held about one contact, to answer a data access request.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function contactsGdprExport(string $id, ?float $timeout = null): \Calendoro\Models\ContactsGdprExportDto
     {
@@ -6614,7 +6774,7 @@ final class ContactsResource
      *
      * Lists rules that tag, list, map answers, set status or owner, or open an opportunity when a booking is made.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function contactsListAutomations(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ContactsListAutomationsResponse
     {
@@ -6704,7 +6864,7 @@ final class ContactsResource
      *
      * Lists the caller's saved contact filters and the ones shared with the organization.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
      */
     public function contactsListViews(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ContactsListViewsResponse
     {
@@ -6836,6 +6996,36 @@ final class EventTypesResource
     }
 
     /**
+     * Cancel one occurrence
+     *
+     * Cancels every live booking at that occurrence and marks it cancelled. Pass notify false to skip the invitee emails. Sends occurrence.cancelled and booking.cancelled for each booking. Cancelling twice is harmless.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+     */
+    public function crosslyCancelOccurrence(string $id, string $occurrenceId, \Calendoro\Models\CrosslyCancelOccurrenceRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CrosslyCancelOccurrenceResponse
+    {
+        return $this->c->request('POST', '/v1/event-types/{id}/occurrences/{occurrenceId}/cancel', pathParams: ['id' => $id, 'occurrenceId' => $occurrenceId], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\CrosslyCancelOccurrenceResponse');
+    }
+
+    /**
+     * List occurrences of an event type
+     *
+     * Returns the occurrences of an event type within a window of at most 366 days: its recurrence rule (interval, until, count, byWeekday) expanded from the first occurrence, plus every start that has bookings. Each has seats left and whether the host cancelled it.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+     */
+    public function crosslyListOccurrences(string $id, string $from, string $to, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CrosslyListOccurrencesResponse
+    {
+        return $this->c->request('GET', '/v1/event-types/{id}/occurrences', pathParams: ['id' => $id], query: ['from' => $from, 'to' => $to, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\CrosslyListOccurrencesResponse');
+    }
+
+    /** Yields every item of crosslyListOccurrences, fetching pages as needed. */
+    public function crosslyListOccurrencesIter(string $id, string $from, string $to, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
+    {
+        return $this->c->paginate('GET', '/v1/event-types/{id}/occurrences', pathParams: ['id' => $id], query: ['from' => $from, 'to' => $to, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\CrosslyOccurrenceDto');
+    }
+
+    /**
      * Delete an event type
      *
      * Removes an event type so it can no longer be booked. Its public link stops working.
@@ -6914,15 +7104,15 @@ final class EventTypesResource
      *
      * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
-    public function listEventTypes(?string $includeHidden = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ListEventTypesResponse
+    public function listEventTypes(?string $includeHidden = null, ?string $externalId = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ListEventTypesResponse
     {
-        return $this->c->request('GET', '/v1/event-types', pathParams: [], query: ['includeHidden' => $includeHidden, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\ListEventTypesResponse');
+        return $this->c->request('GET', '/v1/event-types', pathParams: [], query: ['includeHidden' => $includeHidden, 'externalId' => $externalId, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\ListEventTypesResponse');
     }
 
     /** Yields every item of listEventTypes, fetching pages as needed. */
-    public function listEventTypesIter(?string $includeHidden = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
+    public function listEventTypesIter(?string $includeHidden = null, ?string $externalId = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
     {
-        return $this->c->paginate('GET', '/v1/event-types', pathParams: [], query: ['includeHidden' => $includeHidden, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\EventTypeDto');
+        return $this->c->paginate('GET', '/v1/event-types', pathParams: [], query: ['includeHidden' => $includeHidden, 'externalId' => $externalId, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\EventTypeDto');
     }
 
     /**
@@ -6963,6 +7153,56 @@ final class EventTypesResource
 
 }
 
+final class ExternalEventsResource
+{
+    public function __construct(private BaseClient $c)
+    {
+    }
+
+    /**
+     * Delete an external event
+     *
+     * Removes the event and stops it blocking time. Sends external_event.deleted.
+     *
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
+     */
+    public function crosslyDeleteExternalEvent(string $externalId, ?float $timeout = null): \Calendoro\Models\Ok
+    {
+        return $this->c->request('DELETE', '/v1/external-events/{externalId}', pathParams: ['externalId' => $externalId], query: [], timeout: $timeout, type: 'Calendoro\\Models\\Ok');
+    }
+
+    /**
+     * List external events
+     *
+     * Returns events pushed from other systems, optionally those overlapping a window and of one kind.
+     *
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
+     */
+    public function crosslyListExternalEvents(?string $from = null, ?string $to = null, ?string $kind = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CrosslyListExternalEventsResponse
+    {
+        return $this->c->request('GET', '/v1/external-events', pathParams: [], query: ['from' => $from, 'to' => $to, 'kind' => $kind, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\CrosslyListExternalEventsResponse');
+    }
+
+    /** Yields every item of crosslyListExternalEvents, fetching pages as needed. */
+    public function crosslyListExternalEventsIter(?string $from = null, ?string $to = null, ?string $kind = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
+    {
+        return $this->c->paginate('GET', '/v1/external-events', pathParams: [], query: ['from' => $from, 'to' => $to, 'kind' => $kind, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\CrosslyExternalEventDto');
+    }
+
+    /**
+     * Create or update an external event
+     *
+     * Upserts an event by your own id. With blocksAvailability true it is busy time for every host of the organization. Sends external_event.upserted.
+     *
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
+     */
+    public function crosslyPutExternalEvent(string $externalId, \Calendoro\Models\CrosslyExternalEventRequest|array $body, ?float $timeout = null): \Calendoro\Models\CrosslyExternalEventDto
+    {
+        return $this->c->request('PUT', '/v1/external-events/{externalId}', pathParams: ['externalId' => $externalId], query: [], timeout: $timeout, body: $body, type: 'Calendoro\\Models\\CrosslyExternalEventDto');
+    }
+
+}
+
 final class FollowUpsResource
 {
     public function __construct(private BaseClient $c)
@@ -6974,7 +7214,7 @@ final class FollowUpsResource
      *
      * Returns which automatic follow-ups the organization has turned on.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function parityGetFollowups(?float $timeout = null): \Calendoro\Models\ParityFollowupsDto
     {
@@ -6986,7 +7226,7 @@ final class FollowUpsResource
      *
      * Turns on emails for forms left without a booking, alerts for SLA overruns, and no-show marking from video reports.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function parityPutFollowups(\Calendoro\Models\ParityPutFollowupsRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityFollowupsDto
     {
@@ -7006,7 +7246,7 @@ final class GoogleWorkspaceResource
      *
      * Creates a Google Task on the booking's day for a booking the caller hosts. Running it again returns the same task. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectBookingTask(\Calendoro\Models\CalconnectBookingTaskRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalconnectGoogleTaskDto
     {
@@ -7018,7 +7258,7 @@ final class GoogleWorkspaceResource
      *
      * Marks a task completed or open here and in Google Tasks. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectCompleteTask(string $id, \Calendoro\Models\CalconnectCompleteTaskRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalconnectGoogleTaskDto
     {
@@ -7030,7 +7270,7 @@ final class GoogleWorkspaceResource
      *
      * Returns the latest mail between the caller's Gmail and any address of the contact: subject, a short snippet, direction and time. Only the caller's own mailbox is shown. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectContactEmails(string $id, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalconnectContactEmailsResponse
     {
@@ -7048,7 +7288,7 @@ final class GoogleWorkspaceResource
      *
      * Hides a recommended follow-up until a newer email with that contact arrives.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectDismissFollowup(\Calendoro\Models\AccountsAddSecondaryEmailRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -7060,7 +7300,7 @@ final class GoogleWorkspaceResource
      *
      * Queues a copy of the booking's attached files and its transcript to the caller's Drive folder. Files already copied are skipped. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectDriveCopyBooking(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -7072,7 +7312,7 @@ final class GoogleWorkspaceResource
      *
      * Creates a Google Task to follow up with the contact, due today, and dismisses the recommendation. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectFollowupTask(\Calendoro\Models\AccountsAddSecondaryEmailRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalconnectGoogleTaskDto
     {
@@ -7084,7 +7324,7 @@ final class GoogleWorkspaceResource
      *
      * Returns Google's consent URL asking for the extra scopes of the chosen features on top of calendar access. Scopes granted before are kept. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectGoogleAuthorize(\Calendoro\Models\CalconnectGoogleAuthorizeRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -7096,7 +7336,7 @@ final class GoogleWorkspaceResource
      *
      * Says which of Gmail, Google Tasks and Drive this server offers, which the caller's Google connection has been granted, and the caller's settings for them.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectGoogleStatus(?float $timeout = null): \Calendoro\Models\CalconnectGoogleStatusDto
     {
@@ -7108,7 +7348,7 @@ final class GoogleWorkspaceResource
      *
      * Queues a Gmail read and a Google Tasks completion check for the caller instead of waiting for the next 15-minute run.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectGoogleSyncNow(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -7120,7 +7360,7 @@ final class GoogleWorkspaceResource
      *
      * Turns Gmail sync, tasks from bookings and Drive copies on or off. Turning one on needs its scope on the caller's Google connection (412 missing_scope otherwise). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function calconnectGoogleUpdateSettings(\Calendoro\Models\CalconnectGoogleUpdateSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\CalconnectGoogleStatusDto
     {
@@ -7132,7 +7372,7 @@ final class GoogleWorkspaceResource
      *
      * Lists booking files and transcripts copied to the caller's Google Drive, with their links and any failure. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectListDriveUploads(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalconnectListDriveUploadsResponse
     {
@@ -7150,7 +7390,7 @@ final class GoogleWorkspaceResource
      *
      * Contacts who wrote to the caller last, or whom the caller wrote to without a reply for the set number of days, with no upcoming booking. Built on synced Gmail activity. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectListFollowups(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalconnectListFollowupsResponse
     {
@@ -7168,7 +7408,7 @@ final class GoogleWorkspaceResource
      *
      * Lists the tasks Calendoro created for the caller's bookings and follow-ups, with their status. Completing one in Google marks it completed here within 15 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function calconnectListTasks(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalconnectListTasksResponse
     {
@@ -7194,7 +7434,7 @@ final class HoldsResource
      *
      * Puts a placeholder event on the caller's calendar for each offered time. Booking any of them releases the whole group; unbooked holds go when they expire.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncCreateHolds(\Calendoro\Models\CalsyncCreateHoldsRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalsyncHoldsResponse
     {
@@ -7206,7 +7446,7 @@ final class HoldsResource
      *
      * Lists placeholder events Calendoro put on the caller's calendar for offered times.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncListHolds(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalsyncListHoldsResponse
     {
@@ -7224,7 +7464,7 @@ final class HoldsResource
      *
      * Removes every hold in a group from the caller's calendar.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncReleaseHolds(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -7244,7 +7484,7 @@ final class ImportsResource
      *
      * Creates a poll from a Doodle export saved as CSV, with the people and answers in it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `polls:write` scope.
      */
     public function parityImportDoodle(\Calendoro\Models\ParityImportDoodleRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityImportDoodleDto
     {
@@ -7518,7 +7758,7 @@ final class LinkedInLeadGenFormsResource
      *
      * Removes the organization's LinkedIn grant. Contacts already imported stay.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmDeleteLinkedin(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -7530,7 +7770,7 @@ final class LinkedInLeadGenFormsResource
      *
      * Whether this server offers LinkedIn Lead Gen Forms, whether the organization is connected, the ad account and routing form used, and the last sync.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function crmGetLinkedin(?float $timeout = null): \Calendoro\Models\CrmLinkedinStatusDto
     {
@@ -7542,7 +7782,7 @@ final class LinkedInLeadGenFormsResource
      *
      * Returns LinkedIn's consent URL (scopes r_marketing_leadgen_automation and r_ads). The member must have a role on the ad account and its company page. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmLinkedinAuthorize(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -7554,7 +7794,7 @@ final class LinkedInLeadGenFormsResource
      *
      * Exchanges the code LinkedIn sent back. Only the admin who started can finish, within 10 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmLinkedinComplete(\Calendoro\Models\AppsSlackCompleteRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CrmLinkedinStatusDto
     {
@@ -7566,7 +7806,7 @@ final class LinkedInLeadGenFormsResource
      *
      * Sets the Campaign Manager ad account whose lead forms are read, and optionally a routing form each lead is submitted to (fields matched by type and question name). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmPutLinkedin(\Calendoro\Models\CrmPutLinkedinRequest|array $body, ?float $timeout = null): \Calendoro\Models\CrmLinkedinStatusDto
     {
@@ -7578,7 +7818,7 @@ final class LinkedInLeadGenFormsResource
      *
      * Reads new lead form responses instead of waiting for the next 15-minute run. Each lead with an email becomes a contact, and a routing submission when a form is chosen; a lead is never imported twice. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmSyncLinkedin(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CrmLinkedinStatusDto
     {
@@ -7884,7 +8124,7 @@ final class MultiBusinessResource
      *
      * Shares this business's totals with the business that made the code.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityAcceptBusinessLink(\Calendoro\Models\ParityAcceptBusinessLinkRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityBusinessLinkDto
     {
@@ -7896,7 +8136,7 @@ final class MultiBusinessResource
      *
      * Returns totals for this business and each linked one: counts and sums only.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function parityBusinessRollup(string $from, string $to, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityBusinessRollupResponse
     {
@@ -7914,7 +8154,7 @@ final class MultiBusinessResource
      *
      * Returns a one-time code for the other business's owner to accept.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityCreateBusinessLink(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityBusinessLinkCodeDto
     {
@@ -7926,7 +8166,7 @@ final class MultiBusinessResource
      *
      * Either owner can end a link at any time.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityDeleteBusinessLink(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -7938,7 +8178,7 @@ final class MultiBusinessResource
      *
      * Lists the links this organization's owner made or accepted.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function parityListBusinessLinks(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListBusinessLinksResponse
     {
@@ -7956,7 +8196,7 @@ final class MultiBusinessResource
      *
      * Returns the templates offered over a link, with each one's copy in the linked business and the fields it keeps as its own.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function parityListTemplateCopies(string $id, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListTemplateCopiesResponse
     {
@@ -7974,7 +8214,7 @@ final class MultiBusinessResource
      *
      * Returns this business's event types, services and intake forms, marking the ones it offers to linked businesses.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function parityListTemplates(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListTemplatesResponse
     {
@@ -7992,7 +8232,7 @@ final class MultiBusinessResource
      *
      * Copies or updates the offered templates in a linked business that allowed it, skipping locked fields. Bookings and customers are never touched.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityPushTemplates(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityTemplatePushDto
     {
@@ -8004,7 +8244,7 @@ final class MultiBusinessResource
      *
      * The linked business's owner locks fields of one copied template, so later pushes leave them alone.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityPutTemplateLocks(string $id, \Calendoro\Models\ParityTemplateLocksRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityTemplateCopyDto
     {
@@ -8016,7 +8256,7 @@ final class MultiBusinessResource
      *
      * The linked business's owner allows or stops pushes of the other business's templates into theirs. Copies already made stay.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityPutTemplateSync(string $id, \Calendoro\Models\AdminSetFlagRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityBusinessLinkDto
     {
@@ -8028,7 +8268,7 @@ final class MultiBusinessResource
      *
      * Sets which event types, services and intake forms this business offers to the businesses linked to it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function parityPutTemplates(\Calendoro\Models\ParityPutTemplatesRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityListTemplatesResponse
     {
@@ -8048,7 +8288,7 @@ final class NotificationsResource
      *
      * Returns which channels each kind of notification uses, and whether push (`pushAvailable`) and app push (`nativePushAvailable`, APNs or FCM keys set) can be turned on.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function getNotifyPreferences(?float $timeout = null): \Calendoro\Models\NotifyPreferencesDto
     {
@@ -8060,7 +8300,7 @@ final class NotificationsResource
      *
      * Returns the public key a browser needs to subscribe to push notifications.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function getNotifyPushConfig(?float $timeout = null): \Calendoro\Models\NotifyPushConfigDto
     {
@@ -8072,7 +8312,7 @@ final class NotificationsResource
      *
      * Returns how many of the signed-in user's notifications are unread.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function getNotifyUnreadCount(?float $timeout = null): \Calendoro\Models\NotifyUnreadCountDto
     {
@@ -8084,7 +8324,7 @@ final class NotificationsResource
      *
      * Lists the signed-in user's in-app notifications, newest first. Cursor paginated.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:read` scope.
      */
     public function listNotifyNotifications(?string $unread = null, ?string $before = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\NotifyListResponse
     {
@@ -8096,7 +8336,7 @@ final class NotificationsResource
      *
      * Marks all of the signed-in user's notifications read.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function markNotifyAllRead(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\NotifyMarkAllReadResponse
     {
@@ -8108,7 +8348,7 @@ final class NotificationsResource
      *
      * Marks one notification read.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function markNotifyRead(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -8120,7 +8360,7 @@ final class NotificationsResource
      *
      * Sets which channels each kind of notification uses.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function putNotifyPreferences(\Calendoro\Models\NotifyPutPreferencesRequest|array $body, ?float $timeout = null): \Calendoro\Models\NotifyPreferencesDto
     {
@@ -8132,7 +8372,7 @@ final class NotificationsResource
      *
      * Registers an iOS or Android app device token for the signed-in user. Remove it with the unsubscribe route, using `apns:<token>` or `fcm:<token>` as the endpoint.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function subscribeNotifyNativePush(mixed $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\NotifyPushSubscriptionDto
     {
@@ -8144,7 +8384,7 @@ final class NotificationsResource
      *
      * Registers a browser's push subscription for the signed-in user.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function subscribeNotifyPush(\Calendoro\Models\NotifyPushSubscribeRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\NotifyPushSubscriptionDto
     {
@@ -8156,7 +8396,7 @@ final class NotificationsResource
      *
      * Sends a test notification to the signed-in user's browsers.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function testNotifyPush(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\NotifyPushTestResponse
     {
@@ -8168,7 +8408,7 @@ final class NotificationsResource
      *
      * Removes a browser's push subscription.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `users:write` scope.
      */
     public function unsubscribeNotifyPush(\Calendoro\Models\NotifyPushUnsubscribeRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -8418,7 +8658,7 @@ final class OrganizationResource
      *
      * Sets organization-wide security requirements, such as requiring two-factor authentication for all members.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function accountsSetOrganizationSecurity(\Calendoro\Models\AccountsOrgSecurity2|array $body, ?float $timeout = null): \Calendoro\Models\AccountsOrgSecurity
     {
@@ -8510,11 +8750,35 @@ final class OrganizationResource
     }
 
     /**
+     * Commit a dry run
+     *
+     * Runs a finished dry run again as a real import, with the credentials it was given (kept 24 hours).
+     *
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
+     */
+    public function importsCommit(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ImportsV2StartDto
+    {
+        return $this->c->request('POST', '/v1/imports/{id}/commit', pathParams: ['id' => $id], query: [], timeout: $timeout, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\ImportsV2StartDto');
+    }
+
+    /**
+     * Start an import
+     *
+     * Queues an import from Calendly, Cal.com, SavvyCal or Acuity with the other tool's API key. Dry run by default: nothing is written and nobody is notified. Imported meetings never email, text or fire webhooks.
+     *
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
+     */
+    public function importsCreate(\Calendoro\Models\ImportsV2Request|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ImportsV2StartDto
+    {
+        return $this->c->request('POST', '/v1/imports', pathParams: [], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\ImportsV2StartDto');
+    }
+
+    /**
      * Get an import
      *
-     * Returns one import's progress and any rows it could not bring across.
+     * Returns one import's progress, what it created or would create (mapping) and any rows it could not bring across.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
      */
     public function importsGet(string $id, ?float $timeout = null): \Calendoro\Models\ImportsRunDto
     {
@@ -8526,7 +8790,7 @@ final class OrganizationResource
      *
      * Lists data imports from other scheduling tools and their progress.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
      */
     public function importsList(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ImportsListResponse
     {
@@ -8540,11 +8804,23 @@ final class OrganizationResource
     }
 
     /**
+     * Roll back an import
+     *
+     * Deletes everything the import created. Refused 30 days after the import finished.
+     *
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
+     */
+    public function importsRollback(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ImportsRunDto
+    {
+        return $this->c->request('POST', '/v1/imports/{id}/rollback', pathParams: ['id' => $id], query: [], timeout: $timeout, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\ImportsRunDto');
+    }
+
+    /**
      * Import from another tool's API
      *
      * Starts a background import using the other tool's API credentials.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
      */
     public function importsStartApi(\Calendoro\Models\ImportsStartApiRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ImportsRunDto
     {
@@ -8556,11 +8832,77 @@ final class OrganizationResource
      *
      * Starts a background import from an uploaded CSV file.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
      */
     public function importsUploadCsv(\Calendoro\Models\ImportsUploadCsvRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ImportsRunDto
     {
         return $this->c->request('POST', '/v1/imports/csv', pathParams: [], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\ImportsRunDto');
+    }
+
+    /**
+     * Create link aliases in bulk
+     *
+     * Creates up to 500 link aliases at once; all or none.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+     */
+    public function linkAliasesBulk(\Calendoro\Models\LinkAliasBulkRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\LinkAliasesBulkResponse
+    {
+        return $this->c->request('POST', '/v1/link-aliases/bulk', pathParams: [], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\LinkAliasesBulkResponse');
+    }
+
+    /**
+     * Create a link alias
+     *
+     * Makes an old link path such as /ada/30min open one of your event types.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+     */
+    public function linkAliasesCreate(\Calendoro\Models\LinkAliasCreate2|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\LinkAliasDto
+    {
+        return $this->c->request('POST', '/v1/link-aliases', pathParams: [], query: [], timeout: $timeout, body: $body, idempotent: true, idempotencyKey: $idempotencyKey, type: 'Calendoro\\Models\\LinkAliasDto');
+    }
+
+    /**
+     * Delete a link alias
+     *
+     * The old path stops opening the event type.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+     */
+    public function linkAliasesDelete(string $id, ?float $timeout = null): \Calendoro\Models\Ok
+    {
+        return $this->c->request('DELETE', '/v1/link-aliases/{id}', pathParams: ['id' => $id], query: [], timeout: $timeout, type: 'Calendoro\\Models\\Ok');
+    }
+
+    /**
+     * List link aliases
+     *
+     * Lists your link aliases, optionally of one source.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+     */
+    public function linkAliasesList(?string $source = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\LinkAliasesBulkResponse
+    {
+        return $this->c->request('GET', '/v1/link-aliases', pathParams: [], query: ['source' => $source, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\LinkAliasesBulkResponse');
+    }
+
+    /** Yields every item of linkAliasesList, fetching pages as needed. */
+    public function linkAliasesListIter(?string $source = null, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Generator
+    {
+        return $this->c->paginate('GET', '/v1/link-aliases', pathParams: [], query: ['source' => $source, 'cursor' => $cursor, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\LinkAliasDto');
+    }
+
+    /**
+     * Resolve a link alias
+     *
+     * Public. Turns an alias path into the booking page it opens, with the source tool's query parameters translated to booker prefill parameters.
+     *
+     * No authentication.
+     */
+    public function linkAliasesResolve(string $path, ?string $host = null, ?string $query = null, ?float $timeout = null): \Calendoro\Models\LinkAliasResolveDto
+    {
+        return $this->c->request('GET', '/v1/public/link-aliases/resolve', pathParams: [], query: ['path' => $path, 'host' => $host, 'query' => $query], timeout: $timeout, type: 'Calendoro\\Models\\LinkAliasResolveDto');
     }
 
     /**
@@ -8916,7 +9258,7 @@ final class OrganizationResource
      *
      * Starts building an export of the organization's data in the background.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `exports:read` scope.
      */
     public function orgsCreateDataExport(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\OrgsDataExportDto
     {
@@ -8928,7 +9270,7 @@ final class OrganizationResource
      *
      * Creates a short-lived link to a finished data export.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `exports:read` scope.
      */
     public function orgsCreateDataExportLink(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\OrgsDataExportLinkDto
     {
@@ -9144,7 +9486,7 @@ final class OrganizationResource
      *
      * Lists requested exports of the organization's data and their progress.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `exports:read` scope.
      */
     public function orgsListDataExports(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\OrgsListDataExportsResponse
     {
@@ -9386,7 +9728,7 @@ final class OwnSMSSenderResource
      *
      * Goes back to the deployment's shared SMS sender.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityDeleteSmsSender(?float $timeout = null): \Calendoro\Models\ParitySmsSenderDto
     {
@@ -9398,7 +9740,7 @@ final class OwnSMSSenderResource
      *
      * Says whether the organization sends texts from its own Twilio number. Never returns the token.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function parityGetSmsSender(?float $timeout = null): \Calendoro\Models\ParitySmsSenderDto
     {
@@ -9410,7 +9752,7 @@ final class OwnSMSSenderResource
      *
      * Makes the organization's texts go out from its own Twilio account and number.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityPutSmsSender(\Calendoro\Models\ParityPutSmsSenderRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParitySmsSenderDto
     {
@@ -9430,7 +9772,7 @@ final class PageAccessResource
      *
      * Says whether an event type's booking page is open, password protected or for organization members only.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function parityGetPageAccess(string $id, ?float $timeout = null): \Calendoro\Models\ParityPageAccessDto
     {
@@ -9454,7 +9796,7 @@ final class PageAccessResource
      *
      * Locks or opens an event type's booking page. A locked page also leaves the site listing and search results.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function parityPutPageAccess(string $id, \Calendoro\Models\ParityPutPageAccessRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityPageAccessDto
     {
@@ -9468,7 +9810,7 @@ final class PageAccessResource
      *
      * No authentication.
      */
-    public function parityUnlockPage(string $id, \Calendoro\Models\AccountsPasswordRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityPageProofDto
+    public function parityUnlockPage(string $id, \Calendoro\Models\ParityUnlockPageRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityPageProofDto
     {
         return $this->c->request('POST', '/v1/public/page-access/{id}/unlock', pathParams: ['id' => $id], query: [], timeout: $timeout, body: $body, type: 'Calendoro\\Models\\ParityPageProofDto');
     }
@@ -9486,7 +9828,7 @@ final class ParityToolsResource
      *
      * Returns the address /alice+bob where the chosen people all attend, at times they are all free. Each person must be in the caller's organization and allow group links. Nothing is created; the address works when typed by hand too.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function parityCreateGroupLink(\Calendoro\Models\ParityCreateGroupLinkRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityGroupLinkDto
     {
@@ -9498,7 +9840,7 @@ final class ParityToolsResource
      *
      * Deletes the stored token. Tasks already imported stay in the planner.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityDeleteTaskSource(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -9510,7 +9852,7 @@ final class ParityToolsResource
      *
      * Reads the caller's open tasks from Todoist, Asana, Linear, ClickUp or Jira and puts them in the planner. Without keepSyncing the token is used once and not stored; with it the token is stored sealed, the import repeats every 30 minutes, and each task is marked done in the provider once its planned block has run.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `imports:write` scope.
      */
     public function parityImportTasks(\Calendoro\Models\ParityImportTasksRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityImportTasksDto
     {
@@ -9522,7 +9864,7 @@ final class ParityToolsResource
      *
      * Returns the task providers the caller keeps in sync, with when each last synced and its last error.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function parityListTaskSources(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListTaskSourcesResponse
     {
@@ -9540,7 +9882,7 @@ final class ParityToolsResource
      *
      * Counts bookings, cancellations and customers per location over a period.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `analytics:read` scope.
      */
     public function parityLocationRollup(string $from, string $to, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityLocationRollupResponse
     {
@@ -9892,7 +10234,7 @@ final class PayrollResource
      *
      * Starts a time entry for the signed-in person. Fails if one is already open.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `services:write` scope.
      */
     public function retailClockIn(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RetailTimeEntryDto
     {
@@ -9904,7 +10246,7 @@ final class PayrollResource
      *
      * Ends the signed-in person's open time entry.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `services:write` scope.
      */
     public function retailClockOut(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RetailTimeEntryDto
     {
@@ -9988,7 +10330,7 @@ final class PayrollResource
      *
      * Returns the signed-in person's open time entry, if they are clocked in.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `services:read` scope.
      */
     public function retailMyClock(?float $timeout = null): \Calendoro\Models\RetailClockDto
     {
@@ -10068,7 +10410,7 @@ final class PlanningToolsResource
      *
      * Stops a relay that is still going.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function ideas2CancelRelay(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ideas2RelayDto
     {
@@ -10080,7 +10422,7 @@ final class PlanningToolsResource
      *
      * Asks each person in turn to narrow the times, then books what remains.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function ideas2CreateRelay(\Calendoro\Models\Ideas2CreateRelayRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ideas2RelayDto
     {
@@ -10092,7 +10434,7 @@ final class PlanningToolsResource
      *
      * Removes the caller's weekly limit.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function ideas2DeleteBudget(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -10104,7 +10446,7 @@ final class PlanningToolsResource
      *
      * Shows how evenly a team event's meetings went to its hosts, compared with an even share.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function ideas2GetFairness(string $id, ?int $days = null, ?float $timeout = null): \Calendoro\Models\Ideas2FairnessDto
     {
@@ -10152,7 +10494,7 @@ final class PlanningToolsResource
      *
      * Returns slot swap, budget, context pack and related settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function ideas2GetSettings(?float $timeout = null): \Calendoro\Models\Ideas2SettingsDto
     {
@@ -10164,7 +10506,7 @@ final class PlanningToolsResource
      *
      * Shows who carries out-of-hours meetings in a series and suggests a time or rotation that shares it better.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function ideas2GetTimezoneFairness(string $id, ?int $workStart = null, ?int $workEnd = null, ?float $timeout = null): \Calendoro\Models\Ideas2TimezoneDto
     {
@@ -10176,7 +10518,7 @@ final class PlanningToolsResource
      *
      * Lists calendar sync problems that may have affected availability.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function ideas2ListIncidents(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\Ideas2ListIncidentsResponse
     {
@@ -10194,7 +10536,7 @@ final class PlanningToolsResource
      *
      * Lists bookings that pass from person to person until a time suits everyone.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function ideas2ListRelays(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\Ideas2ListRelaysResponse
     {
@@ -10212,7 +10554,7 @@ final class PlanningToolsResource
      *
      * Lists recurring meeting series that can be checked for time zone fairness.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function ideas2ListSeries(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\Ideas2ListSeriesResponse
     {
@@ -10230,7 +10572,7 @@ final class PlanningToolsResource
      *
      * Sets how much meeting time the caller wants each week.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function ideas2PutBudget(\Calendoro\Models\Ideas2PutBudgetRequest|array $body, ?float $timeout = null): \Calendoro\Models\Ideas2BudgetDto
     {
@@ -10242,7 +10584,7 @@ final class PlanningToolsResource
      *
      * Sets what context is prepared for the caller before meetings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function ideas2PutContextPack(\Calendoro\Models\Ideas2PutContextPackRequest|array $body, ?float $timeout = null): \Calendoro\Models\Ideas2ContextPackDto
     {
@@ -10254,7 +10596,7 @@ final class PlanningToolsResource
      *
      * Sets the organization's defaults for these features.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function ideas2PutOrgSettings(\Calendoro\Models\Ideas2PutOrgSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\Ideas2SettingsDto
     {
@@ -10316,7 +10658,7 @@ final class PlanningToolsResource
      *
      * No authentication.
      */
-    public function ideasIssuePublicReceipt(string $id, \Calendoro\Models\IdeasPublicReceiptRequest|array $body, ?float $timeout = null): \Calendoro\Models\IdeasReceiptDto
+    public function ideasIssuePublicReceipt(string $id, \Calendoro\Models\ClaimParams|array $body, ?float $timeout = null): \Calendoro\Models\IdeasReceiptDto
     {
         return $this->c->request('POST', '/v1/public/ideas/bookings/{id}/receipt', pathParams: ['id' => $id], query: [], timeout: $timeout, body: $body, type: 'Calendoro\\Models\\IdeasReceiptDto');
     }
@@ -11614,7 +11956,7 @@ final class RecordingsResource
      *
      * Takes a waiting invitee's request and returns the meeting link.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsAcceptInstant(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsInstantRequestDto2
     {
@@ -11626,7 +11968,7 @@ final class RecordingsResource
      *
      * Returns a consent URL for the extra calendar permission recordings need.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsAuthorizeCalendarScopes(string $provider, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -11638,7 +11980,7 @@ final class RecordingsResource
      *
      * Returns RingCentral's consent URL. Refused when the server has no RINGCENTRAL_CLIENT_ID/SECRET.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsAuthorizeRingcentral(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -11650,7 +11992,7 @@ final class RecordingsResource
      *
      * Returns Tandem's, Jelly's or Lyra's consent URL. Refused when the server has no OAuth app registered with that provider.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsAuthorizeRoom(string $provider, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -11662,7 +12004,7 @@ final class RecordingsResource
      *
      * Returns Webex's consent URL.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsAuthorizeWebex(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -11674,7 +12016,7 @@ final class RecordingsResource
      *
      * Exchanges RingCentral's code and state for a connection, so event types can give each booking a RingCentral Video bridge.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsCompleteRingcentral(\Calendoro\Models\AppsSlackCompleteRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsConnectionDto
     {
@@ -11686,7 +12028,7 @@ final class RecordingsResource
      *
      * Exchanges the provider's code and state for the caller's token, which is refreshed before it expires.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsCompleteRoom(string $provider, \Calendoro\Models\AppsSlackCompleteRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsRoomCredentialDto
     {
@@ -11698,7 +12040,7 @@ final class RecordingsResource
      *
      * Exchanges Webex's code and state for a connection and registers for its recordings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsCompleteWebex(\Calendoro\Models\AppsSlackCompleteRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsConnectionDto
     {
@@ -11710,7 +12052,7 @@ final class RecordingsResource
      *
      * Tells a waiting invitee the host cannot meet.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsDeclineInstant(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsInstantRequestDto2
     {
@@ -11734,7 +12076,7 @@ final class RecordingsResource
      *
      * Stops bringing in recordings from that account.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsDeleteConnection(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -11746,7 +12088,7 @@ final class RecordingsResource
      *
      * Removes the caller's token for a room provider. New bookings no longer get a room there.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsDeleteRoomCredential(string $provider, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -11782,7 +12124,7 @@ final class RecordingsResource
      *
      * Returns whether invitees can request an instant meeting.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsGetInstantSettings(?float $timeout = null): \Calendoro\Models\RecordingsInstantSettingsDto
     {
@@ -11818,7 +12160,7 @@ final class RecordingsResource
      *
      * Returns how long recordings are kept.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsGetRetention(?float $timeout = null): \Calendoro\Models\RecordingsRetentionDto
     {
@@ -11848,7 +12190,7 @@ final class RecordingsResource
      *
      * Lists accounts connected for recordings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsListConnections(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\RecordingsListConnectionsResponse
     {
@@ -11866,7 +12208,7 @@ final class RecordingsResource
      *
      * Returns whether each event type records and asks consent.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsListEventSettings(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\RecordingsListEventSettingsResponse
     {
@@ -11884,7 +12226,7 @@ final class RecordingsResource
      *
      * Lists invitees waiting to meet right now.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsListInstantRequests(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\RecordingsListInstantRequestsResponse
     {
@@ -11902,7 +12244,7 @@ final class RecordingsResource
      *
      * Lists who a recording's recap was shared with.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `recordings:read` scope.
      */
     public function recordingsListRecapShares(string $id, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\RecordingsListRecapSharesResponse
     {
@@ -11920,7 +12262,7 @@ final class RecordingsResource
      *
      * Lists the room providers (Huddle01, Nextcloud Talk and others) the caller has connected, without their secrets.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsListRoomCredentials(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\RecordingsListRoomCredentialsResponse
     {
@@ -11938,7 +12280,7 @@ final class RecordingsResource
      *
      * Lists recaps teammates shared with the caller or with the whole workspace.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `recordings:read` scope.
      */
     public function recordingsListSharedRecaps(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\RecordingsListSharedRecapsResponse
     {
@@ -11968,7 +12310,7 @@ final class RecordingsResource
      *
      * Shows which recording providers are available and ready.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function recordingsProviderStatus(?float $timeout = null): \Calendoro\Models\RecordingsProviderStatusDto
     {
@@ -11992,7 +12334,7 @@ final class RecordingsResource
      *
      * Adds the recap and action items as a task on the invitee's record in a connected CRM.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsPushRecapToCrm(string $id, \Calendoro\Models\RecordingsPushRecapRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsPushRecapResponse
     {
@@ -12004,7 +12346,7 @@ final class RecordingsResource
      *
      * Sets whether an event type records and asks consent.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsPutEventSettings(string $id, \Calendoro\Models\RecordingsPutEventSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\RecordingsEventSettingsDto
     {
@@ -12016,7 +12358,7 @@ final class RecordingsResource
      *
      * Turns instant meeting requests on or off.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsPutInstantSettings(\Calendoro\Models\RecordingsInstantSettingsDto2|array $body, ?float $timeout = null): \Calendoro\Models\RecordingsInstantSettingsDto
     {
@@ -12028,7 +12370,7 @@ final class RecordingsResource
      *
      * Sets how long recordings are kept before deletion.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsPutRetention(\Calendoro\Models\RecordingsRetentionDto2|array $body, ?float $timeout = null): \Calendoro\Models\RecordingsRetentionDto
     {
@@ -12040,7 +12382,7 @@ final class RecordingsResource
      *
      * Stores the caller's token for a room provider so their bookings get a room there. Replaces an earlier token for the same provider.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function recordingsPutRoomCredential(mixed $body, ?float $timeout = null): \Calendoro\Models\RecordingsRoomCredentialDto
     {
@@ -12052,7 +12394,7 @@ final class RecordingsResource
      *
      * Revokes one share. An email already sent cannot be recalled.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function recordingsRevokeRecapShare(string $id, string $shareId, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -12076,7 +12418,7 @@ final class RecordingsResource
      *
      * Shares a finished recap with a teammate, the whole workspace, a public link (returned once) or by email. Only the recap and action items are shared, never the transcript or recording.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
      */
     public function recordingsShareRecap(string $id, mixed $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RecordingsShareRecapResponse
     {
@@ -12132,7 +12474,7 @@ final class RecruitingResource
      *
      * Makes a booking link for one candidate's application and one interview of the job's plan. Booking through it records the interview on the application in Greenhouse (Harvest API v3), moves it on reschedule and deletes it on cancel. Needs Greenhouse connected under Tools > Connections (412 not_connected otherwise).
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmCreateGreenhouseLink(\Calendoro\Models\CrmCreateGreenhouseLinkRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CrmGreenhouseLinkDto
     {
@@ -12144,7 +12486,7 @@ final class RecruitingResource
      *
      * Removes a candidate link. An interview already recorded in Greenhouse stays there.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function crmDeleteGreenhouseLink(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -12156,7 +12498,7 @@ final class RecruitingResource
      *
      * For a booking made through a candidate link, the candidate's name, the application and the scorecard link interviewers use. Only the booking's hosts and bookings:manage_all see it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function crmGetGreenhouseBooking(string $id, ?float $timeout = null): \Calendoro\Models\CrmGreenhouseBookingDto
     {
@@ -12168,7 +12510,7 @@ final class RecruitingResource
      *
      * Lists the candidate scheduling links the caller made (all of the organization's for integration admins), with each link's booking page URL, whether it was booked and whether the interview reached Greenhouse.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function crmListGreenhouseLinks(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CrmListGreenhouseLinksResponse
     {
@@ -12296,7 +12638,7 @@ final class RoutingResource
      *
      * Returns a secret link a CRM flow can call when a record appears, so routing doesn't wait for the poll.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `routing:read` scope.
      */
     public function parityGetRouterTrigger(string $id, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -12320,7 +12662,7 @@ final class RoutingResource
      *
      * The assignee takes a routed CRM record, which stops its SLA timer.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `routing:write` scope.
      */
     public function routingAcceptRecordAssignment(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\RoutingRecordAssignmentDto
     {
@@ -12604,7 +12946,7 @@ final class SMSResource
      *
      * Returns the messages with one phone number and marks them read.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function smsGetInboxThread(string $phone, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\SmsGetInboxThreadResponse
     {
@@ -12616,7 +12958,7 @@ final class SMSResource
      *
      * Returns the line appended to booking texts, for example how to opt out.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function smsGetLegalDisclaimer(?float $timeout = null): \Calendoro\Models\SmsLegalDisclaimerDto
     {
@@ -12628,7 +12970,7 @@ final class SMSResource
      *
      * Texts a reply to a number that wrote in. Opted-out numbers are refused.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function smsInboxReply(string $phone, \Calendoro\Models\SmsInboxReplyRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SmsInboxMessageDto
     {
@@ -12640,7 +12982,7 @@ final class SMSResource
      *
      * Returns the latest message of each phone number that texted the organization, with unread counts.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function smsListInboxThreads(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\SmsListInboxThreadsResponse
     {
@@ -12652,11 +12994,55 @@ final class SMSResource
      *
      * Sets the line appended to booking texts. At most 160 characters; empty removes it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function smsPutLegalDisclaimer(\Calendoro\Models\SmsLegalDisclaimerDto2|array $body, ?float $timeout = null): \Calendoro\Models\SmsLegalDisclaimerDto
     {
         return $this->c->request('PUT', '/v1/sms/legal-disclaimer', pathParams: [], query: [], timeout: $timeout, body: $body, type: 'Calendoro\\Models\\SmsLegalDisclaimerDto');
+    }
+
+}
+
+final class SearchResource
+{
+    public function __construct(private BaseClient $c)
+    {
+    }
+
+    /**
+     * Search bookings
+     *
+     * Finds bookings by invitee email, your externalId or status. Returns an empty list when nothing matches, never 404, so automation tools can branch on it.
+     *
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+     */
+    public function appsSearchBookings(?string $inviteeEmail = null, ?string $externalId = null, ?string $status = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\OrgsGroupMeetingsResponse
+    {
+        return $this->c->request('GET', '/v1/search/bookings', pathParams: [], query: ['inviteeEmail' => $inviteeEmail, 'externalId' => $externalId, 'status' => $status, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\OrgsGroupMeetingsResponse');
+    }
+
+    /**
+     * Search contacts
+     *
+     * Finds contacts by email. Returns an empty list when nothing matches, never 404.
+     *
+     * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+     */
+    public function appsSearchContacts(string $email, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\AppsSearchContactsResponse
+    {
+        return $this->c->request('GET', '/v1/search/contacts', pathParams: [], query: ['email' => $email, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\AppsSearchContactsResponse');
+    }
+
+    /**
+     * Search event types
+     *
+     * Finds event types by slug or by part of the title. Returns an empty list when nothing matches, never 404.
+     *
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+     */
+    public function appsSearchEventTypes(?string $slug = null, ?string $title = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ListEventTypesResponse
+    {
+        return $this->c->request('GET', '/v1/search/event-types', pathParams: [], query: ['slug' => $slug, 'title' => $title, 'limit' => $limit], timeout: $timeout, type: 'Calendoro\\Models\\ListEventTypesResponse');
     }
 
 }
@@ -12672,7 +13058,7 @@ final class SecurityAndComplianceResource
      *
      * Returns the organization's sign-in and password rules: idle timeout, emailed sign-in codes, social sign-in, password length and character rules, and how long old bookings are kept.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function accountsGetOrganizationPolicy(?float $timeout = null): \Calendoro\Models\AccountsOrgPolicy
     {
@@ -12684,7 +13070,7 @@ final class SecurityAndComplianceResource
      *
      * Changes the organization's sign-in and password rules. Owners only. New password rules apply the next time a password is set.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function accountsPutOrganizationPolicy(\Calendoro\Models\AccountsOrgPolicy2|array $body, ?float $timeout = null): \Calendoro\Models\AccountsOrgPolicy
     {
@@ -12732,7 +13118,7 @@ final class SecurityAndComplianceResource
      *
      * Adds a SAML or OIDC identity provider.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function createSsoConnection(mixed $body, ?string $idempotencyKey = null, ?float $timeout = null): mixed
     {
@@ -12744,7 +13130,7 @@ final class SecurityAndComplianceResource
      *
      * Registers an email domain and returns the DNS record that proves ownership.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function createSsoDomain(\Calendoro\Models\SsoCreateDomainRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SsoDomainDto
     {
@@ -12756,7 +13142,7 @@ final class SecurityAndComplianceResource
      *
      * Removes an identity provider. Users relying on it can no longer sign in through it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function deleteSsoConnection(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -12768,7 +13154,7 @@ final class SecurityAndComplianceResource
      *
      * Stops routing that domain's users to single sign-on.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function deleteSsoDomain(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -12780,7 +13166,7 @@ final class SecurityAndComplianceResource
      *
      * Returns whether single sign-on is on and enforced for the organization.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function getSsoSettings(?float $timeout = null): \Calendoro\Models\SsoSettingsDto
     {
@@ -12810,7 +13196,7 @@ final class SecurityAndComplianceResource
      *
      * Lists SAML and OIDC identity provider connections.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function listSsoConnections(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ListSsoConnectionsResponse
     {
@@ -12828,7 +13214,7 @@ final class SecurityAndComplianceResource
      *
      * Lists email domains claimed for single sign-on and whether they are verified.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function listSsoDomains(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ListSsoDomainsResponse
     {
@@ -12894,7 +13280,7 @@ final class SecurityAndComplianceResource
      *
      * Checks an identity provider's settings without changing anything.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function testSsoConnection(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -12918,7 +13304,7 @@ final class SecurityAndComplianceResource
      *
      * Refuses future public bookings from an email or domain.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustAddBlocklist(\Calendoro\Models\TrustAddBlocklistRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\TrustBlocklistEntryDto
     {
@@ -12930,7 +13316,7 @@ final class SecurityAndComplianceResource
      *
      * Returns the provider's consent URL for connecting a sending mailbox.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustAuthorizeMailSender(string $provider, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\AccountsSocialUrlDto
     {
@@ -12942,7 +13328,7 @@ final class SecurityAndComplianceResource
      *
      * Checks URLs against the unsafe-site list. Event types with flagged links cannot be saved.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function trustCheckLinks(\Calendoro\Models\TrustCheckLinksRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\TrustCheckLinksDto
     {
@@ -12954,7 +13340,7 @@ final class SecurityAndComplianceResource
      *
      * Exchanges the provider's code and state for a sending mailbox.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustCompleteMailSender(string $provider, \Calendoro\Models\TrustCompleteMailSenderRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\TrustMailSenderDto
     {
@@ -12966,7 +13352,7 @@ final class SecurityAndComplianceResource
      *
      * Turns off LDAP sign-in.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function trustDeleteLdap(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -12978,7 +13364,7 @@ final class SecurityAndComplianceResource
      *
      * Stops sending through the connected mailbox.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustDeleteMailSender(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -12990,7 +13376,7 @@ final class SecurityAndComplianceResource
      *
      * Goes back to the default mail sender.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustDeleteSmtp(?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -13026,7 +13412,7 @@ final class SecurityAndComplianceResource
      *
      * Returns whether HIPAA mode is available and on, the current BAA template and its acceptance, and the vendor groups it refuses.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustGetHipaa(?float $timeout = null): \Calendoro\Models\TrustHipaaDto
     {
@@ -13038,7 +13424,7 @@ final class SecurityAndComplianceResource
      *
      * Returns directory settings for LDAP sign-in; the bind password is never returned.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustGetLdap(?float $timeout = null): \Calendoro\Models\TrustGetLdapResponse
     {
@@ -13050,7 +13436,7 @@ final class SecurityAndComplianceResource
      *
      * Returns the cookie banner switch and the privacy page text shown on the organization's booking pages.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustGetLegal(?float $timeout = null): \Calendoro\Models\TrustLegalDto
     {
@@ -13062,7 +13448,7 @@ final class SecurityAndComplianceResource
      *
      * Returns the connected Google or Microsoft mailbox that sends email.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustGetMailSender(?float $timeout = null): \Calendoro\Models\TrustMailSenderDto
     {
@@ -13074,7 +13460,7 @@ final class SecurityAndComplianceResource
      *
      * Returns bot protection and invitee verification settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustGetSettings(?float $timeout = null): \Calendoro\Models\TrustSettingsDto
     {
@@ -13086,7 +13472,7 @@ final class SecurityAndComplianceResource
      *
      * Returns the organization's own SMTP server settings; the password is never returned.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustGetSmtp(?float $timeout = null): \Calendoro\Models\TrustGetSmtpResponse
     {
@@ -13098,7 +13484,7 @@ final class SecurityAndComplianceResource
      *
      * Lists emails and domains that may not book.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
      */
     public function trustListBlocklist(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\TrustListBlocklistResponse
     {
@@ -13188,7 +13574,7 @@ final class SecurityAndComplianceResource
      *
      * Configures LDAP sign-in for the organization.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function trustPutLdap(\Calendoro\Models\TrustPutLdapRequest|array $body, ?float $timeout = null): \Calendoro\Models\TrustLdapDto
     {
@@ -13200,7 +13586,7 @@ final class SecurityAndComplianceResource
      *
      * Turns the cookie banner on or off and sets the privacy page text.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustPutLegal(\Calendoro\Models\TrustLegalDto2|array $body, ?float $timeout = null): \Calendoro\Models\TrustLegalDto
     {
@@ -13212,7 +13598,7 @@ final class SecurityAndComplianceResource
      *
      * Sends the organization's email through its own SMTP server.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustPutSmtp(\Calendoro\Models\TrustPutSmtpRequest|array $body, ?float $timeout = null): \Calendoro\Models\TrustSmtpDto
     {
@@ -13224,7 +13610,7 @@ final class SecurityAndComplianceResource
      *
      * Takes an entry off the blocklist.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustRemoveBlocklist(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -13248,7 +13634,7 @@ final class SecurityAndComplianceResource
      *
      * Seals every free-text booking answer, audits reads of booking and client records, and refuses vendors without a BAA while on.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustSetHipaa(\Calendoro\Models\AdminSetFlagRequest|array $body, ?float $timeout = null): \Calendoro\Models\TrustHipaaDto
     {
@@ -13260,7 +13646,7 @@ final class SecurityAndComplianceResource
      *
      * Checks that the directory can be reached and bound to.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function trustTestLdap(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -13272,7 +13658,7 @@ final class SecurityAndComplianceResource
      *
      * Sends a test message through the configured SMTP server.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustTestSmtp(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -13284,7 +13670,7 @@ final class SecurityAndComplianceResource
      *
      * Changes bot protection and invitee verification settings for public pages.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
      */
     public function trustUpdateSettings(\Calendoro\Models\TrustUpdateSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\TrustSettingsDto
     {
@@ -13296,7 +13682,7 @@ final class SecurityAndComplianceResource
      *
      * Changes an identity provider's settings.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function updateSsoConnection(string $id, \Calendoro\Models\SsoUpdateConnectionRequest|array $body, ?float $timeout = null): mixed
     {
@@ -13308,7 +13694,7 @@ final class SecurityAndComplianceResource
      *
      * Turns SSO on or off or enforces it. Enforcing it blocks password sign-in for covered users.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function updateSsoSettings(\Calendoro\Models\SsoUpdateSettingsRequest|array $body, ?float $timeout = null): \Calendoro\Models\SsoSettingsDto
     {
@@ -13320,7 +13706,7 @@ final class SecurityAndComplianceResource
      *
      * Checks the DNS record and marks the domain verified when it matches.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `sso:write` scope.
      */
     public function verifySsoDomain(string $id, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\SsoDomainDto
     {
@@ -13340,7 +13726,7 @@ final class ServiceDetailsResource
      *
      * Lists recorded patch tests for an event type, newest first.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function parityListPatchTests(string $eventTypeId, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListPatchTestsResponse
     {
@@ -13358,7 +13744,7 @@ final class ServiceDetailsResource
      *
      * Lists staff members whose length or price differs for this event type.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
      */
     public function parityListStaffOverrides(string $id, ?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListStaffOverridesResponse
     {
@@ -13376,7 +13762,7 @@ final class ServiceDetailsResource
      *
      * Sets how long this event type takes and what it costs with one staff member. Both null removes it.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function parityPutStaffOverride(string $id, \Calendoro\Models\ParityPutStaffOverrideRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityStaffOverrideDto
     {
@@ -13388,7 +13774,7 @@ final class ServiceDetailsResource
      *
      * Records that a client had a patch test, which the event type's patchTestMaxDays setting checks at booking.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
      */
     public function parityRecordPatchTest(\Calendoro\Models\ParityRecordPatchTestRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityPatchTestDto
     {
@@ -13764,7 +14150,7 @@ final class SharedAvailabilityResource
      *
      * Creates a private link for someone outside the organization to share their calendar's free/busy time. The link is returned once.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncCreateShare(\Calendoro\Models\CalsyncCreateShareRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalsyncCreateShareResponse
     {
@@ -13788,7 +14174,7 @@ final class SharedAvailabilityResource
      *
      * Lists the outside colleagues invited to share their free/busy time with the caller.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncListShares(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalsyncListSharesResponse
     {
@@ -13842,7 +14228,7 @@ final class SharedAvailabilityResource
      *
      * Revokes the share and deletes the stored calendar address.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncRevokeShare(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -13854,7 +14240,7 @@ final class SharedAvailabilityResource
      *
      * Sets which of the caller's event types the colleague's busy time blocks.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncUpdateShare(string $id, \Calendoro\Models\CalsyncUpdateShareRequest|array $body, ?float $timeout = null): \Calendoro\Models\CalsyncShareDto
     {
@@ -13874,7 +14260,7 @@ final class SmartMeetingsResource
      *
      * Marks a recurring meeting the caller organizes: when an occurrence lands on a conflict, it moves to the first time the caller and colleagues in the organization are free, within its policy, shortened if allowed.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncAddSmartMeeting(\Calendoro\Models\CalsyncAddSmartMeetingRequest|array $body, ?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\CalsyncSmartMeetingDto
     {
@@ -13886,7 +14272,7 @@ final class SmartMeetingsResource
      *
      * The meeting stays where it is from now on.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:write` scope.
      */
     public function calsyncDeleteSmartMeeting(string $id, ?float $timeout = null): \Calendoro\Models\Ok
     {
@@ -13898,7 +14284,7 @@ final class SmartMeetingsResource
      *
      * Lists recurring meetings the caller organizes that move themselves off conflicts.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `availability:read` scope.
      */
     public function calsyncListSmartMeetings(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\CalsyncListSmartMeetingsResponse
     {
@@ -14142,7 +14528,7 @@ final class SubTeamsResource
      *
      * Lists every team with its parent and how many people it has directly and with its sub-teams.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `teams:read` scope.
      */
     public function parityListTeamTree(?string $cursor = null, ?int $limit = null, ?float $timeout = null): \Calendoro\Models\ParityListTeamTreeResponse
     {
@@ -14160,7 +14546,7 @@ final class SubTeamsResource
      *
      * Sets a team's parent and whether its event types also draw on the members of its sub-teams. Refuses loops.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `teams:write` scope.
      */
     public function parityPutTeamParent(string $id, \Calendoro\Models\ParityPutTeamParentRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityTeamNodeDto
     {
@@ -14212,7 +14598,7 @@ final class TelegramAgentResource
      *
      * Returns a short-lived message the caller sends the bot to link their account.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityCreateTelegramCode(?string $idempotencyKey = null, ?float $timeout = null): \Calendoro\Models\ParityTelegramCodeDto
     {
@@ -14224,7 +14610,7 @@ final class TelegramAgentResource
      *
      * Removes the bot, its webhook and everyone's links.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityDeleteTelegram(?float $timeout = null): \Calendoro\Models\ParityTelegramDto
     {
@@ -14236,7 +14622,7 @@ final class TelegramAgentResource
      *
      * Says whether the organization has a bot and whether the caller has linked their Telegram account.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
      */
     public function parityGetTelegram(?float $timeout = null): \Calendoro\Models\ParityTelegramDto
     {
@@ -14248,7 +14634,7 @@ final class TelegramAgentResource
      *
      * Registers the webhook with a secret, then stores the bot token encrypted.
      *
-     * Needs a user session; API keys and OAuth tokens are refused.
+     * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
      */
     public function parityPutTelegram(\Calendoro\Models\ParityPutTelegramRequest|array $body, ?float $timeout = null): \Calendoro\Models\ParityTelegramDto
     {
@@ -14692,6 +15078,7 @@ final class Calendoro extends BaseClient
     public readonly AccountingResource $accounting;
     public readonly AnalyticsResource $analytics;
     public readonly AppleMessagesForBusinessResource $appleMessagesForBusiness;
+    public readonly AppsResource $apps;
     public readonly AppsAndIntegrationsResource $appsAndIntegrations;
     public readonly AssistantsResource $assistants;
     public readonly AuthenticationResource $authentication;
@@ -14700,6 +15087,7 @@ final class Calendoro extends BaseClient
     public readonly BillingResource $billing;
     public readonly BookingsResource $bookings;
     public readonly CalendarDefenseResource $calendarDefense;
+    public readonly CalendarFeedsResource $calendarFeeds;
     public readonly CalendarsResource $calendars;
     public readonly CampaignsResource $campaigns;
     public readonly ChannelsResource $channels;
@@ -14711,6 +15099,7 @@ final class Calendoro extends BaseClient
     public readonly ContactsResource $contacts;
     public readonly DirectoryResource $directory;
     public readonly EventTypesResource $eventTypes;
+    public readonly ExternalEventsResource $externalEvents;
     public readonly FollowUpsResource $followUps;
     public readonly GoogleWorkspaceResource $googleWorkspace;
     public readonly HoldsResource $holds;
@@ -14737,6 +15126,7 @@ final class Calendoro extends BaseClient
     public readonly RecruitingResource $recruiting;
     public readonly RoutingResource $routing;
     public readonly SMSResource $sms;
+    public readonly SearchResource $search;
     public readonly SecurityAndComplianceResource $securityAndCompliance;
     public readonly ServiceDetailsResource $serviceDetails;
     public readonly ServicesResource $services;
@@ -14759,6 +15149,7 @@ final class Calendoro extends BaseClient
         $this->accounting = new AccountingResource($this);
         $this->analytics = new AnalyticsResource($this);
         $this->appleMessagesForBusiness = new AppleMessagesForBusinessResource($this);
+        $this->apps = new AppsResource($this);
         $this->appsAndIntegrations = new AppsAndIntegrationsResource($this);
         $this->assistants = new AssistantsResource($this);
         $this->authentication = new AuthenticationResource($this);
@@ -14767,6 +15158,7 @@ final class Calendoro extends BaseClient
         $this->billing = new BillingResource($this);
         $this->bookings = new BookingsResource($this);
         $this->calendarDefense = new CalendarDefenseResource($this);
+        $this->calendarFeeds = new CalendarFeedsResource($this);
         $this->calendars = new CalendarsResource($this);
         $this->campaigns = new CampaignsResource($this);
         $this->channels = new ChannelsResource($this);
@@ -14778,6 +15170,7 @@ final class Calendoro extends BaseClient
         $this->contacts = new ContactsResource($this);
         $this->directory = new DirectoryResource($this);
         $this->eventTypes = new EventTypesResource($this);
+        $this->externalEvents = new ExternalEventsResource($this);
         $this->followUps = new FollowUpsResource($this);
         $this->googleWorkspace = new GoogleWorkspaceResource($this);
         $this->holds = new HoldsResource($this);
@@ -14804,6 +15197,7 @@ final class Calendoro extends BaseClient
         $this->recruiting = new RecruitingResource($this);
         $this->routing = new RoutingResource($this);
         $this->sms = new SMSResource($this);
+        $this->search = new SearchResource($this);
         $this->securityAndCompliance = new SecurityAndComplianceResource($this);
         $this->serviceDetails = new ServiceDetailsResource($this);
         $this->services = new ServicesResource($this);
